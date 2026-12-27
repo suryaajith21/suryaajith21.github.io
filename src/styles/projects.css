@@ -30,6 +30,7 @@
 }
 
 .archive-group .project-list { min-width: 0; }
+.archive-group .project-title { text-wrap: balance; }
 .archive-group .project-copy p { max-width: 62ch; }
 
 .project-page .page-heading {
@@ -94,6 +95,7 @@
 .case-layout > aside { grid-area: facts; }
 .case-layout .prose { grid-area: prose; max-width: none; }
 .case-layout .prose > :is(p, ol, ul, h2, h3, blockquote) { max-width: 72ch; }
+.case-layout :is(.prose p, figcaption) { text-wrap: pretty; }
 .case-layout .prose > * + h2 { margin-top: 2.35rem; }
 .case-layout :is(h2, .case-showcase, .case-contents) { scroll-margin-top: 1rem; }
 .case-layout .prose > ul > li + li { margin-top: 0.3rem; }

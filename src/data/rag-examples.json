@@ -1,0 +1,46 @@
+[
+  {
+    "label": "Positional encoding",
+    "question": "What is positional encoding and why is it needed in the Transformer?",
+    "answer": "Positional encoding is a technique used in the Transformer architecture to retain positional information, which is crucial for capturing spatial relationships between tokens or patches in an image. Without positional encoding, transformers lack the ability to encode spatial information, making them less effective at capturing long-range interactions and dependencies. Positional encoding adds learnable position embeddings to patch embeddings, allowing the model to capture the spatial relationships between patches.",
+    "ground_truth": "Positional encoding injects information about the relative or absolute position of tokens in a sequence since the Transformer contains no recurrence or convolution. Sine and cosine functions of different frequencies are used.",
+    "category": "DIRECT",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9717888110590267,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0
+  },
+  {
+    "label": "Scaled dot-product attention",
+    "question": "What is scaled dot-product attention and how is it computed?",
+    "answer": "Scaled Dot-Product Attention is a particular attention mechanism described in the document. It computes the dot product of the query with all keys, divides each by d, and applies a softmax function to obtain weights on the k values.",
+    "ground_truth": "Scaled dot-product attention computes dot products of queries with all keys, divides by the square root of the key dimension to prevent vanishing gradients in softmax, then applies softmax to obtain weights over values.",
+    "category": "ENTITY",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9598327052634205,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0
+  },
+  {
+    "label": "Cross-paper comparison",
+    "question": "How do the agentic approaches in Kimi K2.5 and AutoHarness differ in how they improve LLM agent reliability?",
+    "answer": "The document does not contain sufficient information to answer this question.",
+    "ground_truth": "Kimi K2.5 improves agent reliability through parallel task decomposition via Agent Swarm and joint multimodal training, addressing scalability and latency. AutoHarness improves reliability by automatically synthesizing code harnesses that prevent illegal actions through iterative refinement — targeting action validity rather than task decomposition.",
+    "category": "MULTIHOP",
+    "faithfulness": 0.0,
+    "answer_relevancy": -0.0,
+    "context_precision": 0.0,
+    "context_recall": 0.0
+  },
+  {
+    "label": "Out-of-corpus question",
+    "question": "What is the current price of GPT-4 API access per million tokens?",
+    "answer": "The document does not contain sufficient information to answer this question.",
+    "ground_truth": "This information is not available in the provided documents.",
+    "category": "ADVERSARIAL",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.0,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0
+  }
+]

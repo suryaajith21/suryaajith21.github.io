@@ -1,0 +1,367 @@
+[
+  {
+    "distance": 0,
+    "telemetry": 295,
+    "simulation": 250
+  },
+  {
+    "distance": 50,
+    "telemetry": 295,
+    "simulation": 260
+  },
+  {
+    "distance": 100,
+    "telemetry": 295,
+    "simulation": 270
+  },
+  {
+    "distance": 150,
+    "telemetry": 295,
+    "simulation": 280
+  },
+  {
+    "distance": 200,
+    "telemetry": 300,
+    "simulation": 285
+  },
+  {
+    "distance": 250,
+    "telemetry": 305,
+    "simulation": 290
+  },
+  {
+    "distance": 300,
+    "telemetry": 305,
+    "simulation": 295
+  },
+  {
+    "distance": 350,
+    "telemetry": 310,
+    "simulation": 300
+  },
+  {
+    "distance": 400,
+    "telemetry": 310,
+    "simulation": 305
+  },
+  {
+    "distance": 450,
+    "telemetry": 310,
+    "simulation": 305
+  },
+  {
+    "distance": 500,
+    "telemetry": 310,
+    "simulation": 285
+  },
+  {
+    "distance": 550,
+    "telemetry": 260,
+    "simulation": 210
+  },
+  {
+    "distance": 650,
+    "telemetry": 105,
+    "simulation": 115
+  },
+  {
+    "distance": 700,
+    "telemetry": 130,
+    "simulation": 160
+  },
+  {
+    "distance": 750,
+    "telemetry": 205,
+    "simulation": 190
+  },
+  {
+    "distance": 800,
+    "telemetry": 225,
+    "simulation": 215
+  },
+  {
+    "distance": 850,
+    "telemetry": 245,
+    "simulation": 235
+  },
+  {
+    "distance": 900,
+    "telemetry": 260,
+    "simulation": 250
+  },
+  {
+    "distance": 950,
+    "telemetry": 270,
+    "simulation": 260
+  },
+  {
+    "distance": 1000,
+    "telemetry": 275,
+    "simulation": 265
+  },
+  {
+    "distance": 1150,
+    "telemetry": 130,
+    "simulation": 140
+  },
+  {
+    "distance": 1200,
+    "telemetry": 150,
+    "simulation": 165
+  },
+  {
+    "distance": 1250,
+    "telemetry": 210,
+    "simulation": 195
+  },
+  {
+    "distance": 1300,
+    "telemetry": 225,
+    "simulation": 215
+  },
+  {
+    "distance": 1350,
+    "telemetry": 235,
+    "simulation": 230
+  },
+  {
+    "distance": 1400,
+    "telemetry": 250,
+    "simulation": 240
+  },
+  {
+    "distance": 1550,
+    "telemetry": 270,
+    "simulation": 275
+  },
+  {
+    "distance": 1600,
+    "telemetry": 275,
+    "simulation": 280
+  },
+  {
+    "distance": 1650,
+    "telemetry": 275,
+    "simulation": 290
+  },
+  {
+    "distance": 1700,
+    "telemetry": 260,
+    "simulation": 295
+  },
+  {
+    "distance": 1750,
+    "telemetry": 250,
+    "simulation": 295
+  },
+  {
+    "distance": 1800,
+    "telemetry": 240,
+    "simulation": 295
+  },
+  {
+    "distance": 1850,
+    "telemetry": 225,
+    "simulation": 295
+  },
+  {
+    "distance": 1900,
+    "telemetry": 210,
+    "simulation": 290
+  },
+  {
+    "distance": 1950,
+    "telemetry": 200,
+    "simulation": 240
+  },
+  {
+    "distance": 2000,
+    "telemetry": 190,
+    "simulation": 180
+  },
+  {
+    "distance": 2050,
+    "telemetry": 175,
+    "simulation": 155
+  },
+  {
+    "distance": 2350,
+    "telemetry": 115,
+    "simulation": 135
+  },
+  {
+    "distance": 2400,
+    "telemetry": 125,
+    "simulation": 145
+  },
+  {
+    "distance": 2450,
+    "telemetry": 160,
+    "simulation": 180
+  },
+  {
+    "distance": 2500,
+    "telemetry": 190,
+    "simulation": 205
+  },
+  {
+    "distance": 2550,
+    "telemetry": 195,
+    "simulation": 210
+  },
+  {
+    "distance": 2600,
+    "telemetry": 180,
+    "simulation": 190
+  },
+  {
+    "distance": 2650,
+    "telemetry": 185,
+    "simulation": 210
+  },
+  {
+    "distance": 2700,
+    "telemetry": 170,
+    "simulation": 210
+  },
+  {
+    "distance": 2750,
+    "telemetry": 175,
+    "simulation": 215
+  },
+  {
+    "distance": 2800,
+    "telemetry": 200,
+    "simulation": 230
+  },
+  {
+    "distance": 2850,
+    "telemetry": 225,
+    "simulation": 245
+  },
+  {
+    "distance": 2900,
+    "telemetry": 240,
+    "simulation": 255
+  },
+  {
+    "distance": 2950,
+    "telemetry": 245,
+    "simulation": 260
+  },
+  {
+    "distance": 3000,
+    "telemetry": 255,
+    "simulation": 270
+  },
+  {
+    "distance": 3050,
+    "telemetry": 260,
+    "simulation": 275
+  },
+  {
+    "distance": 3100,
+    "telemetry": 255,
+    "simulation": 270
+  },
+  {
+    "distance": 3150,
+    "telemetry": 250,
+    "simulation": 270
+  },
+  {
+    "distance": 3200,
+    "telemetry": 250,
+    "simulation": 275
+  },
+  {
+    "distance": 3250,
+    "telemetry": 260,
+    "simulation": 285
+  },
+  {
+    "distance": 3300,
+    "telemetry": 265,
+    "simulation": 290
+  },
+  {
+    "distance": 3350,
+    "telemetry": 275,
+    "simulation": 295
+  },
+  {
+    "distance": 3400,
+    "telemetry": 270,
+    "simulation": 255
+  },
+  {
+    "distance": 3450,
+    "telemetry": 230,
+    "simulation": 175
+  },
+  {
+    "distance": 3500,
+    "telemetry": 125,
+    "simulation": 120
+  },
+  {
+    "distance": 3600,
+    "telemetry": 200,
+    "simulation": 185
+  },
+  {
+    "distance": 3750,
+    "telemetry": 110,
+    "simulation": 125
+  },
+  {
+    "distance": 3800,
+    "telemetry": 110,
+    "simulation": 125
+  },
+  {
+    "distance": 3950,
+    "telemetry": 200,
+    "simulation": 215
+  },
+  {
+    "distance": 4000,
+    "telemetry": 170,
+    "simulation": 185
+  },
+  {
+    "distance": 4050,
+    "telemetry": 145,
+    "simulation": 135
+  },
+  {
+    "distance": 4100,
+    "telemetry": 165,
+    "simulation": 135
+  },
+  {
+    "distance": 4150,
+    "telemetry": 195,
+    "simulation": 155
+  },
+  {
+    "distance": 4200,
+    "telemetry": 220,
+    "simulation": 190
+  },
+  {
+    "distance": 4250,
+    "telemetry": 240,
+    "simulation": 215
+  },
+  {
+    "distance": 4300,
+    "telemetry": 255,
+    "simulation": 230
+  },
+  {
+    "distance": 4350,
+    "telemetry": 265,
+    "simulation": 245
+  }
+]

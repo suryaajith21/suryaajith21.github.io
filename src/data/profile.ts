@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Rishi Ajith',
-  introduction: 'I build and evaluate machine learning systems for hybrid retrieval, symbolic sequence modeling, and visual speech recognition. I’m seeking ML/AI engineering internships and research roles.',
+  introduction: 'I build and evaluate machine learning systems for information retrieval, computer vision, and sequence modeling. I’m seeking ML/AI engineering internships and research roles.',
   currentStudy: {
     fullInstitution: 'New York University · Tandon School of Engineering',
     degree: 'MS in Computer Science',
@@ -45,8 +45,7 @@ export const experience: ExperienceEntry[] = [
     institution: 'Phonato Studios',
     role: 'Data Science Intern',
     period: 'Jun – Dec 2024',
-    description: 'Built Python analytics for game metrics, analyzed advertising across at least five countries, and trained a churn model from 90 days of player session logs.',
-    project: 'player-churn-model',
+    description: 'Built Python analytics for game metrics and analyzed advertising across at least five countries.',
   },
   {
     institution: 'National University of Singapore',

@@ -1,0 +1,60 @@
+---
+import examples from '../../data/lip-showcase.json';
+const media = '/figures/projects/showcase/';
+---
+
+<div class="lip-examples">
+  {examples.map((example) => (
+    <figure>
+      <lip-clip data-characters={JSON.stringify(example.frames)} data-prediction={example.prediction}>
+        <video controls muted playsinline preload="none" width="560" height="184"
+          poster={`${media}${example.media}.webp`} aria-label={`Silent GRID mouth crop ${example.clip}`}>
+          <source src={`${media}${example.media}.mp4`} type="video/mp4" />
+          <a href={`${media}${example.media}.mp4`}>Open the video</a>
+        </video>
+        <dl>
+          <div><dt>Checkpoint prediction</dt><dd data-decoded>{example.prediction}</dd></div>
+          <div><dt>GRID reference</dt><dd>{example.target}</dd></div>
+        </dl>
+      </lip-clip>
+      <figcaption>Talker 1, clip <code>{example.clip}</code>. The video shows the grayscale mouth crop supplied to the checkpoint before intensity normalization.</figcaption>
+    </figure>
+  ))}
+  <p class="evidence-caption">Playback reveals characters at their saved decoder steps. The model processed the full clip before playback, so the reveal times can differ from when each sound was spoken. Video crops adapted from Cooke, Barker, Cunningham and Shao’s <a href="https://zenodo.org/records/3625687">GRID Audio-Visual Speech Corpus</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</div>
+
+<script>
+  class LipClip extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector('video');
+      const decoded = this.querySelector('[data-decoded]');
+      if (!video || !decoded) return;
+      const steps: { frame: number; token: string }[] = JSON.parse(this.dataset.characters ?? '[]');
+      const update = () => {
+        const frame = Math.floor(video.currentTime * 25);
+        decoded.textContent = steps.filter((step) => step.frame <= frame).map((step) => step.token).join('') || '…';
+      };
+      video.addEventListener('play', update);
+      video.addEventListener('timeupdate', update);
+      video.addEventListener('seeked', update);
+      video.addEventListener('ended', () => { decoded.textContent = this.dataset.prediction ?? ''; });
+    }
+  }
+  customElements.define('lip-clip', LipClip);
+</script>
+
+<style>
+  .lip-examples { display: grid; gap: 1rem; }
+  video { display: block; width: 100%; height: auto; background: #1b1d18; }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    column-gap: 0.8rem;
+    row-gap: 0.35rem;
+    border: 1px solid var(--rule);
+    padding: 0.65rem 0.8rem;
+    background: var(--wash);
+  }
+  dt { color: var(--muted); font-size: 0.88rem; font-weight: 650; }
+  dd { color: var(--ink); min-height: 1.5em; }
+</style>

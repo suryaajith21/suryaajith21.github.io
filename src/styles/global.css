@@ -331,7 +331,7 @@ main { flex: 1; }
   font-variant-numeric: tabular-nums;
 }
 
-.meta, .project-meta > span:last-child {
+.meta, .project-date {
   font-family: var(--mono);
   font-size: 0.77rem;
 }
@@ -674,15 +674,6 @@ main { flex: 1; }
 .page-lead { margin-top: 0.95rem; }
 .back-link { margin-bottom: clamp(1.1rem, 2.5vw, 1.65rem); }
 
-.archive {
-  border-top: 1px solid var(--rule-strong);
-  padding-block: clamp(1.3rem, 3vw, 2.25rem) clamp(2.25rem, 5vw, 4rem);
-}
-
-.archive .project-row {
-  grid-template-columns: minmax(0, 1fr) minmax(8rem, 11.5rem) 0.9rem;
-}
-
 .project-facts dl {
   display: grid;
   gap: 0.8rem;
@@ -726,7 +717,7 @@ main { flex: 1; }
     --column-gap: clamp(1.35rem, 4.5vw, 2.25rem);
   }
 
-  .project-row, .archive .project-row { grid-template-columns: minmax(0, 1fr) 0.9rem; }
+  .project-row { grid-template-columns: minmax(0, 1fr) 0.9rem; }
   .project-meta {
     grid-row: 2;
     flex-direction: row;
@@ -799,7 +790,6 @@ main { flex: 1; }
   .project-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-facts dl > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .project-facts dd { max-width: none; }
-  .project-body { row-gap: 1.6rem; }
 }
 
 @media (max-width: 23rem) {

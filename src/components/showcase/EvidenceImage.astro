@@ -1,0 +1,17 @@
+---
+interface Props {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  eager?: boolean;
+}
+
+const { src, width, height, alt, caption, eager = false } = Astro.props;
+---
+
+<figure class="evidence-figure">
+  <img {src} {width} {height} {alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <figcaption>{caption} <a href={src} target="_blank" rel="noopener">Full image<span class="visually-hidden"> (opens in a new tab)</span></a></figcaption>
+</figure>

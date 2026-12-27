@@ -14,15 +14,15 @@ const { projects, showPeriod = false, heading: Heading = 'h3', featured = false 
 
 <ul class:list={['project-list', { 'featured-project-list': featured }]} role="list"
   style={featured ? { '--featured-rows': Math.max(projects.length - 1, 1) } : undefined}>
-  {projects.map(({ id, data }) => (
+  {projects.map(({ id, data: { title, summary, field, period } }) => (
     <li class="project-row">
       <div class="project-copy">
-        <Heading class="project-title"><a href={projectUrl(id)}>{data.title}</a></Heading>
-        <p>{data.summary}</p>
+        <Heading class="project-title"><a href={projectUrl(id)}>{title}</a></Heading>
+        <p>{summary}</p>
       </div>
       <div class="project-meta">
-        <span>{data.field}</span>
-        <span>{showPeriod ? formatPeriod(data.start, data.end) : data.end.slice(0, 4)}</span>
+        <span>{field}</span>
+        {period && <span class="project-date">{showPeriod ? formatPeriod(period.start, period.end) : period.end.slice(0, 4)}</span>}
       </div>
       <span class="arrow" aria-hidden="true"></span>
     </li>

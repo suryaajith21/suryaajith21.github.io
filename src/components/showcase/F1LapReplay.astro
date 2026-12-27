@@ -1,0 +1,176 @@
+---
+import samples from '../../data/f1-speed-traces.json';
+
+const first = samples[0];
+const end = samples.at(-1)?.distance ?? 4350;
+const x = (distance: number) => 49 + distance / end * 560;
+const y = (speed: number) => 195 - speed / 350 * 169;
+const line = (key: 'telemetry' | 'simulation') => samples.map((sample) => `${x(sample.distance)},${y(sample[key])}`).join(' ');
+---
+
+<figure class="lap-replay">
+  <f1-speed-replay data-samples={JSON.stringify(samples)}>
+    <svg viewBox="-12 -8 650 254" role="img" aria-label="Hungarian Grand Prix circuit speed over distance. The lap simulation follows the peaks and braking zones in the median telemetry with errors in several corners.">
+      {[0, 100, 200, 300].map((speed) => (
+        <g>
+          <line class="lap-grid" x1="49" x2="609" y1={y(speed)} y2={y(speed)} />
+          <text x="42" y={y(speed) + 5} text-anchor="end">{speed}</text>
+        </g>
+      ))}
+      {[0, 1000, 2000, 3000, 4000].map((distance) => (
+        <text x={x(distance)} y="232" text-anchor="middle">{distance / 1000} km</text>
+      ))}
+      <text x="49" y="18">Speed in km/h</text>
+      <polyline class="lap-telemetry" points={line('telemetry')} />
+      <polyline class="lap-simulation" points={line('simulation')} />
+      <line class="lap-cursor" x1={x(first.distance)} x2={x(first.distance)} y1="25" y2="195" data-cursor />
+      <circle class="lap-telemetry" cx={x(first.distance)} cy={y(first.telemetry)} r="4.4" data-telemetry-point />
+      <circle class="lap-simulation" cx={x(first.distance)} cy={y(first.simulation)} r="4.4" data-simulation-point />
+    </svg>
+    <div class="lap-controls" hidden>
+      <button type="button" data-play>Play sweep</button>
+      <label>Lap position <input type="range" min="0" max={samples.length - 1} value="0" /></label>
+    </div>
+    <dl class="lap-readout">
+      <div><dt>Lap distance</dt><dd data-distance>{first.distance} m</dd></div>
+      <div><dt><span class="lap-key lap-key-solid" aria-hidden="true"></span> Median telemetry</dt><dd data-telemetry>{first.telemetry} km/h</dd></div>
+      <div><dt><span class="lap-key lap-key-dashed" aria-hidden="true"></span> Lap simulation</dt><dd data-simulation>{first.simulation} km/h</dd></div>
+    </dl>
+  </f1-speed-replay>
+  <figcaption>Hungarian GP, a training circuit. The cursor advances by distance, independent of car speed. Both traces are estimates digitized from Figure 4 of the report and rounded to 5 km/h. <a href="/figures/projects/showcase/f1-hungary.webp">Original speed plot</a></figcaption>
+</figure>
+
+<script>
+  interface SpeedSample {
+    distance: number;
+    telemetry: number;
+    simulation: number;
+  }
+
+  class F1SpeedReplay extends HTMLElement {
+    private animation = 0;
+
+    connectedCallback() {
+      const samples: SpeedSample[] = JSON.parse(this.dataset.samples ?? '[]');
+      const controls = this.querySelector<HTMLElement>('.lap-controls');
+      const play = this.querySelector<HTMLButtonElement>('[data-play]');
+      const slider = this.querySelector<HTMLInputElement>('input[type="range"]');
+      const cursor = this.querySelector('[data-cursor]');
+      const telemetryPoint = this.querySelector('[data-telemetry-point]');
+      const simulationPoint = this.querySelector('[data-simulation-point]');
+      const distanceText = this.querySelector('[data-distance]');
+      const telemetryText = this.querySelector('[data-telemetry]');
+      const simulationText = this.querySelector('[data-simulation]');
+      const end = samples.at(-1)?.distance;
+      if (!controls || !play || !slider || !cursor || !telemetryPoint || !simulationPoint ||
+          !distanceText || !telemetryText || !simulationText || !end) return;
+      controls.hidden = false;
+
+      const update = (index: number) => {
+        const { distance, telemetry, simulation } = samples[index];
+        const x = String(49 + distance / end * 560);
+        const y = (value: number) => String(195 - value / 350 * 169);
+        cursor.setAttribute('x1', x);
+        cursor.setAttribute('x2', x);
+        telemetryPoint.setAttribute('cx', x);
+        telemetryPoint.setAttribute('cy', y(telemetry));
+        simulationPoint.setAttribute('cx', x);
+        simulationPoint.setAttribute('cy', y(simulation));
+        distanceText.textContent = `${distance} m`;
+        telemetryText.textContent = `${telemetry} km/h`;
+        simulationText.textContent = `${simulation} km/h`;
+        slider.value = String(index);
+        slider.setAttribute('aria-valuetext', `${distance} meters into the lap, telemetry ${telemetry} km/h, simulation ${simulation} km/h`);
+      };
+
+      const pause = () => {
+        cancelAnimationFrame(this.animation);
+        this.animation = 0;
+        play.textContent = 'Play sweep';
+      };
+
+      slider.addEventListener('input', () => {
+        pause();
+        update(slider.valueAsNumber);
+      });
+      play.addEventListener('click', () => {
+        if (this.animation) {
+          pause();
+          return;
+        }
+        const last = samples.length - 1;
+        const start = slider.valueAsNumber === last ? 0 : slider.valueAsNumber;
+        const started = performance.now();
+        let previous = -1;
+        play.textContent = 'Pause sweep';
+        const advance = (now: number) => {
+          const position = Math.min(last, start + Math.floor((now - started) * last / 9500));
+          if (position !== previous) {
+            update(position);
+            previous = position;
+          }
+          if (position === last) pause();
+          else this.animation = requestAnimationFrame(advance);
+        };
+        this.animation = requestAnimationFrame(advance);
+      });
+      update(0);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.animation);
+    }
+  }
+
+  customElements.define('f1-speed-replay', F1SpeedReplay);
+</script>
+
+<style>
+  f1-speed-replay {
+    --simulation: light-dark(#8b442e, #f1ad90);
+    display: block;
+    background: var(--wash);
+    border: 1px solid var(--rule);
+    padding: clamp(0.55rem, 2vw, 1.2rem);
+  }
+  svg { display: block; width: 100%; }
+  svg text { font: 500 16px var(--sans); fill: var(--secondary); }
+  .lap-grid { stroke: var(--rule-strong); stroke-width: 0.7; }
+  .lap-cursor { stroke: var(--muted); stroke-width: 1; }
+  .lap-telemetry { color: var(--accent); }
+  .lap-simulation { color: var(--simulation); }
+  polyline { stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+  polyline.lap-simulation { stroke-dasharray: 6 4; }
+  circle { fill: currentColor; stroke: var(--paper); stroke-width: 1.4; }
+  .lap-controls { display: flex; align-items: end; gap: 0.85rem; padding-block: 0.35rem 0.8rem; }
+  .lap-controls label { display: grid; flex: 1; min-width: 0; font-size: 0.95rem; }
+  input { width: 100%; margin: 0; min-height: 2rem; accent-color: var(--accent); }
+  button {
+    min-width: 6.1rem;
+    min-height: 2.65rem;
+    border: 1px solid var(--field-rule);
+    background: var(--paper);
+    color: var(--accent);
+    padding: 0.34rem 0.55rem;
+    font: 650 0.94rem var(--sans);
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent-wash); }
+  .lap-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule-strong);
+    font-size: 0.9rem;
+  }
+  .lap-readout dd { font: 600 1rem/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+  .lap-key { display: inline-block; width: 0.8rem; vertical-align: 0.18rem; }
+  .lap-key-solid { border-bottom: 2px solid var(--accent); }
+  .lap-key-dashed { border-bottom: 2px dashed var(--simulation); }
+  @media (max-width: 35rem) {
+    svg text { font-size: 27px; }
+    .lap-readout { grid-template-columns: 1fr; gap: 0.25rem; }
+    .lap-readout div { display: flex; align-items: baseline; justify-content: space-between; }
+  }
+</style>

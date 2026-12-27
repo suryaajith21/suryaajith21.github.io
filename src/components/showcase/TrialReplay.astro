@@ -1,0 +1,121 @@
+---
+import replay from '../../data/trial-replay.json';
+
+const titles: Record<number, string> = {
+  1: 'Direct diagnosis of disseminated Lyme borreliosis',
+  2: 'IFA vs. LIAISON tests for disseminated Lyme in children',
+  3: 'Next-generation sequencing detection of Lyme disease',
+  4: 'Searching for persistence of infection in Lyme disease',
+  5: 'Xenodiagnosis after antibiotic treatment for Lyme',
+  6: 'T2Lyme panel in early-stage Lyme borreliosis',
+  7: 'School-based intervention to reduce Lyme disease',
+  8: 'Borrelia diagnostic test in early or late Lyme disease',
+  9: 'Primary-care intervention for neuroborreliosis delays',
+  10: 'Study of Lyme neuroborreliosis',
+  12: 'Lyme borreliosis and early cutaneous diagnosis',
+  13: 'Sofia 2 Lyme FIA whole-blood clinical study',
+  14: 'Biomarkers in previously treated Lyme disease',
+  15: 'Novel diagnostics for early Lyme disease',
+  16: 'PEMF therapy for lingering Lyme symptoms',
+  18: 'Expectations about post-Lyme symptoms',
+};
+
+const candidates = replay.candidates.map((candidate, index) => ({
+  id: candidate.trial_id,
+  title: titles[index + 1] ?? candidate.trial_id,
+  searchRank: index + 1,
+  grade: candidate.trec_label,
+  probability: candidate.probabilities.eligible,
+  gain: 2 * candidate.probabilities.eligible + candidate.probabilities.excluded,
+}));
+const rankings = [
+  { id: 'retrieved', label: 'Search order', rows: candidates.slice(0, 10) },
+  { id: 'judged', label: 'After Jev', rows: [...candidates].sort((a, b) => b.gain - a.gain).slice(0, 10) },
+];
+---
+
+<div class="trial-replay">
+  <div class="trial-note">
+    <h3>A synthetic patient from TREC 2022</h3>
+    <p>A 31-year-old woman develops a target-shaped rash after a trip to New Hampshire. The note records a Lyme disease diagnosis. Luna extracts search terms. Jev then scores all 20 retrieved trials for eligibility.</p>
+    <p><strong>Conditions extracted by Luna</strong> Lyme disease, early localized Lyme disease, erythema migrans, <i>Borrelia burgdorferi</i> infection, tick-borne disease.</p>
+  </div>
+  <fieldset>
+    <legend>Compare the top ten trials</legend>
+    {rankings.map(({ id, label }, index) => (
+      <label class="trial-option">
+        <input type="radio" name="trial-ranking" value={id} checked={index === 0} />
+        {label}
+      </label>
+    ))}
+    {rankings.map(({ id, rows }) => (
+      <div class="trial-rankings" data-ranking={id}>
+        <p class="trial-count"><strong>{rows.filter(({ grade }) => grade === 2).length} of 10</strong> labeled eligible by TREC</p>
+        {id === 'judged' && <p>Search rank {rows[0].searchRank} moved to first with {(rows[0].probability * 100).toFixed(0)}% predicted eligibility. Gain counts twice the eligible probability plus the excluded probability.</p>}
+        <ol role="list">
+          {rows.map(({ id: trialId, title, searchRank, grade, gain }, index) => (
+            <li>
+              <span class="trial-position">{index + 1}</span>
+              <div>
+                <strong>{title}</strong>
+                <span class="trial-meta">{trialId}{id === 'judged' && ` · Search rank ${searchRank} · Gain ${gain.toFixed(2)}`}</span>
+              </div>
+              <span class:list={['trial-grade', { eligible: grade === 2 }]}>{grade === 2 ? 'Eligible' : grade === 1 ? 'Excluded' : 'Not relevant'}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </fieldset>
+  <p class="evidence-caption">Saved output for synthetic topic 202227. Titles and conditions are shortened from the presentation. The displayed grades are benchmark judgments. <a href="https://github.com/suryaajith21/reading-the-fine-print/blob/main/examples/trec-202227.json">Saved probabilities</a></p>
+</div>
+
+<style>
+  .trial-replay { border: 1px solid var(--rule); background: var(--section-tint); }
+  .trial-note { background: var(--wash); padding: clamp(0.9rem, 2.4vw, 1.5rem); }
+  .trial-note h3 { margin-bottom: 0.35rem; }
+  .trial-note p + p { margin-top: 0.55rem; }
+  .trial-note strong { display: block; font-size: 0.93rem; }
+  fieldset { padding: 0 clamp(0.9rem, 2.4vw, 1.5rem) 0.35rem; border: 0; margin: 0.7rem 0 0; min-inline-size: 0; }
+  legend { font-size: 0.95rem; font-weight: 650; padding: 0; margin-bottom: 0.5rem; }
+  .trial-option {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    margin-block-end: 0.35rem;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    margin-inline-end: 0.4rem;
+    border: 1px solid var(--rule-strong);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .trial-option:has(:checked) { background: var(--accent-wash); border-color: var(--accent); color: var(--accent); }
+  .trial-option input { accent-color: var(--accent); margin: 0; }
+  .trial-rankings { display: none; }
+  fieldset:has([value="retrieved"]:checked) [data-ranking="retrieved"],
+  fieldset:has([value="judged"]:checked) [data-ranking="judged"] { display: block; }
+  .trial-count { margin-block: 0.7rem 0.15rem; }
+  .trial-count strong { color: var(--accent); font-size: 1.2rem; }
+  ol { margin: 0.65rem 0 0; padding: 0; list-style: none; }
+  li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.45rem;
+    border-top: 1px solid var(--rule);
+    padding-block: 0.4rem;
+    line-height: 1.27;
+  }
+  li strong { font-weight: 600; }
+  .trial-position, .trial-meta { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+  .trial-meta { display: block; margin-top: 0.1rem; }
+  .trial-grade { font-size: 0.85rem; color: var(--secondary); text-align: end; }
+  .trial-grade.eligible { color: var(--accent); font-weight: 700; }
+  .evidence-caption { padding: 0 1rem 0.75rem; }
+  @media (max-width: 35rem) {
+    .trial-grade { grid-column: 2; text-align: start; }
+    li { grid-template-columns: 1.15rem minmax(0, 1fr); row-gap: 0.15rem; }
+  }
+</style>

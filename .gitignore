@@ -12,3 +12,6 @@ dist/
 /.portfolio-review/
 /.resume-review-*.png
 /Rishi_Resume_V7.pdf
+
+# Original project notebooks and reports supplied for local review.
+/Sem Projects/

@@ -1,19 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
 import ProjectList from '../../components/ProjectList.astro';
+import { projectCategories, projectCategoryIds } from '../../data/project-categories';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/projects.css';
 
 const projects = (await getCollection('projects')).sort((first, second) =>
-  second.data.end.localeCompare(first.data.end) || first.data.title.localeCompare(second.data.title),
+  (first.data.featuredOrder ?? Infinity) - (second.data.featuredOrder ?? Infinity)
+  || (second.data.period?.end ?? '').localeCompare(first.data.period?.end ?? '')
+  || first.data.title.localeCompare(second.data.title),
 );
-const description = 'Machine learning projects by Rishi Ajith, spanning hybrid retrieval, symbolic sequence modeling, visual speech recognition, and player analytics.';
+const groups = projectCategoryIds.map((id) => ({
+  id,
+  label: projectCategories[id],
+  projects: projects.filter(({ data }) => data.category === id),
+})).filter((group) => group.projects.length);
+const description = 'Technical case studies in machine learning by Rishi Ajith, covering retrieval, sequence modeling, geometry, and computer vision.';
 ---
 
 <SiteLayout title="Project archive" description={description}>
-  <header class="page-heading">
+  <header class="page-heading archive-heading">
     <h1>Project archive</h1>
+    <nav class="archive-nav" aria-label="Project categories">
+      {groups.map(({ id, label, projects }) => (
+        <a href={`#${id}`}>{label} <span>({projects.length})</span></a>
+      ))}
+    </nav>
   </header>
   <div class="archive">
-    <ProjectList projects={projects} showPeriod heading="h2" />
+    {groups.map(({ id, label, projects }) => (
+      <section class="section-grid archive-group" id={id} aria-labelledby={`${id}-title`}>
+        <h2 id={`${id}-title`}>{label}</h2>
+        <ProjectList projects={projects} showPeriod />
+      </section>
+    ))}
   </div>
 </SiteLayout>

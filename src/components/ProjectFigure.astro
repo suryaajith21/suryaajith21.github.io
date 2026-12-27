@@ -1,0 +1,109 @@
+---
+import EvidenceImage from './showcase/EvidenceImage.astro';
+import F1LapReplay from './showcase/F1LapReplay.astro';
+import LipReplay from './showcase/LipReplay.astro';
+import RagReplay from './showcase/RagReplay.astro';
+import TrialReplay from './showcase/TrialReplay.astro';
+import { projectShowcaseTitles } from '../data/project-showcases';
+
+interface Props {
+  projectId: string;
+}
+
+const { projectId } = Astro.props;
+const media = '/figures/projects/showcase/';
+const title = projectShowcaseTitles[projectId];
+---
+
+{title && (
+  <section class="case-showcase" id="project-showcase" aria-labelledby="project-showcase-title">
+    <h2 id="project-showcase-title">{title}</h2>
+
+    {projectId === 'reading-the-fine-print' && <TrialReplay />}
+    {projectId === 'hybrid-retrieval' && <RagReplay />}
+    {projectId === 'real-time-lip-reading' && <LipReplay />}
+
+    {projectId === 'f1-onboard-localization' && (
+      <>
+        <EvidenceImage
+          src={`${media}f1-inputs.webp`} width={972} height={404} eager
+          alt="An Italian Grand Prix onboard frame beside its upper-half retrieval crop and its downsampled full-frame ego-motion input."
+          caption="One training frame from the Italian GP. Retrieval sees the top half at 5 fps. Ego-motion uses the full view at 25 fps. Project report, Figure 1a–c."
+        />
+        <h3>Scrub telemetry against the lap simulator</h3>
+        <F1LapReplay />
+      </>
+    )}
+
+    {projectId === 'nyc-street-view-geolocation' && (
+      <figure>
+        <div class="compass-photos">
+          {['north', 'east', 'south', 'west'].map((direction) => (
+            <div>
+              <img src={`${media}nyc-${direction}.webp`} width={direction === 'west' ? 252 : 250} height="250"
+                alt={`${direction} view from training location 5 in Manhattan`} decoding="async" />
+              <span>{direction}</span>
+            </div>
+          ))}
+        </div>
+        <figcaption>The four original 90° views for training location 5. The storefront and street appear across neighboring faces. Project report, Figure 1a.</figcaption>
+      </figure>
+    )}
+
+    {projectId === 'penalty-kick-direction' && (
+      <>
+        <EvidenceImage
+          src={`${media}kick-input.webp`} width={1016} height={282} eager
+          alt="A labeled penalty clip with kicker and goalkeeper detection boxes, beside pose overlays on the two player crops."
+          caption="Final frame of a labeled clip. The role detector finds the two players, and RTMPose estimates 26 keypoints per crop. Project report, Figure 2a–c."
+        />
+        <EvidenceImage
+          src={`${media}kick-frames.webp`} width={766} height={180}
+          alt="Eight frames of a kicker approaching the ball, shown from roughly 0.60 seconds to 0.04 seconds before the final frame."
+          caption="Every second frame of one 16-frame VideoMAE input. The tracked window follows the kicker up to the pre-contact cutoff. Project report, Figure 2d."
+        />
+      </>
+    )}
+
+    {projectId === 'cross-modal-neuron-matching' && (
+      <EvidenceImage
+        src={`${media}neuron-own.webp`} width={1076} height={308} eager
+        alt="Three microscopy panels showing in-vivo masks, a registered ex-vivo footprint, and the image overlay with 39 reported cell pairs."
+        caption="A test region registered by its own search. Left, masks in the in-vivo crop. Center, the registered footprint on the ex-vivo section. Right, circles mark the 39 submitted pairs where green and magenta signals coincide. Project report, Figure 5a–c."
+      />
+    )}
+
+    {projectId === 'constellation-localization' && (
+      <EvidenceImage
+        src={`${media}stars-predictions.webp`} width={1086} height={556} eager
+        alt="Two validation sky mosaics with the submitted Orion and Corona Australis patterns overlaid in yellow."
+        caption="Submitted outputs inspected without ground-truth labels. The left scene’s star catalog supported Orion. The right scene’s weaker catalog required triangulating localized patches to identify Corona Australis. Project report, Figure 4."
+      />
+    )}
+
+    {projectId === 'symbolic-music-scaling' && (
+      <EvidenceImage
+        src="/figures/projects/music-scaling.webp" width={885} height={634} eager
+        alt="Log-log plot of validation cross-entropy against parameter count. The Transformer curve starts above the LSTM curve, then falls faster."
+        caption="Saved Phase 1 notebook output. Both model families received a target budget of 100 million character tokens. Fitted exponents were 0.0828 for the Transformer and 0.0313 for the LSTM."
+      />
+    )}
+
+    {projectId === 'computer-vision-notebooks' && (
+      <EvidenceImage
+        src={`${media}cv-panorama.webp`} width={1440} height={417} eager
+        alt="Saved result of stitching a set of overlapping photographs into one panorama."
+        caption="Saved notebook output from the six-image stitching experiment. Pairwise estimates are composed into a common frame before warping and blending."
+      />
+    )}
+  </section>
+)}
+
+<style>
+  .compass-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  .compass-photos img { display: block; width: 100%; height: auto; }
+  .compass-photos span { display: block; padding: 0.25rem 0.45rem; background: var(--wash); color: var(--secondary); text-transform: capitalize; }
+  @media (max-width: 43rem) {
+    .compass-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

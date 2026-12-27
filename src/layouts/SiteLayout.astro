@@ -1,0 +1,55 @@
+---
+import { profile } from '../data/profile';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  fullWidth?: boolean;
+}
+
+const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Machine Learning & AI`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // CSS follows the system theme when storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <main class:list={{ wrap: !fullWidth }} id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="/">{profile.name}</a>
+      <span>{profile.location}</span>
+      <a class="footer-contact" href="/#contact">Contact</a>
+    </footer>
+  </body>
+</html>

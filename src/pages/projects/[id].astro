@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { formatPeriod } from '../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { title, summary, field, start, end, context, tools, repository } = project.data;
+const { Content } = await render(project);
+---
+
+<SiteLayout title={title} description={summary}>
+  <article class="project-page">
+    <header class="page-heading">
+      <a class="inline-arrow back-link" href="/projects/"><span class="arrow arrow-back" aria-hidden="true"></span> Project archive</a>
+      <h1>{title}</h1>
+      <p class="page-lead">{summary}</p>
+    </header>
+    <div class="section-grid project-body">
+      <aside class="project-facts" aria-label="Project information">
+        <dl>
+          <div><dt>Area</dt><dd>{field}</dd></div>
+          <div><dt>Period</dt><dd>{formatPeriod(start, end)}</dd></div>
+          {context && <div><dt>Context</dt><dd>{context}</dd></div>}
+          {tools && <div><dt>Tools and methods</dt><dd>{tools.join(', ')}</dd></div>}
+        </dl>
+        {repository && <a class="inline-arrow" href={repository}>View on GitHub <span class="arrow" aria-hidden="true"></span></a>}
+      </aside>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPeriod, projectUrl } from '../lib/projects';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  showPeriod?: boolean;
+  heading?: 'h2' | 'h3';
+  featured?: boolean;
+}
+
+const { projects, showPeriod = false, heading: Heading = 'h3', featured = false } = Astro.props;
+---
+
+<ul class:list={['project-list', { 'featured-project-list': featured }]} role="list"
+  style={featured ? { '--featured-rows': Math.max(projects.length - 1, 1) } : undefined}>
+  {projects.map(({ id, data }) => (
+    <li class="project-row">
+      <div class="project-copy">
+        <Heading class="project-title"><a href={projectUrl(id)}>{data.title}</a></Heading>
+        <p>{data.summary}</p>
+      </div>
+      <div class="project-meta">
+        <span>{data.field}</span>
+        <span>{showPeriod ? formatPeriod(data.start, data.end) : data.end.slice(0, 4)}</span>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+    </li>
+  ))}
+</ul>

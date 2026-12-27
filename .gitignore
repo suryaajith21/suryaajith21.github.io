@@ -1,0 +1,14 @@
+node_modules/
+.astro/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+
+# Local tooling, review captures and original résumé.
+/.agents/skills/impeccable/
+/.codex/
+/.portfolio-review/
+/.resume-review-*.png
+/Rishi_Resume_V7.pdf

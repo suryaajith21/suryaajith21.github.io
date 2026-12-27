@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectList from '../../components/ProjectList.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const projects = (await getCollection('projects')).sort((first, second) =>
+  second.data.end.localeCompare(first.data.end) || first.data.title.localeCompare(second.data.title),
+);
+const description = 'Machine learning projects by Rishi Ajith, spanning hybrid retrieval, symbolic sequence modeling, visual speech recognition, and player analytics.';
+---
+
+<SiteLayout title="Project archive" description={description}>
+  <header class="page-heading">
+    <h1>Project archive</h1>
+  </header>
+  <div class="archive">
+    <ProjectList projects={projects} showPeriod heading="h2" />
+  </div>
+</SiteLayout>

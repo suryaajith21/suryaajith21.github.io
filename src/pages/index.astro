@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import ContactComposer from '../components/ContactComposer.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { education, experience, profile, publication, research } from '../data/profile';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { projectUrl } from '../lib/projects';
+
+const featuredProjects = (await getCollection('projects'))
+  .flatMap((project) => project.data.featuredOrder === undefined
+    ? []
+    : [{ project, order: project.data.featuredOrder }])
+  .sort((first, second) => first.order - second.order)
+  .map(({ project }) => project);
+
+const identity = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    url: Astro.site?.href,
+    description: profile.description,
+    sameAs: profile.links.filter(({ href }) => href.startsWith('https://')).map(({ href }) => href),
+  },
+};
+---
+
+<SiteLayout fullWidth>
+  <script type="application/ld+json" set:html={JSON.stringify(identity).replaceAll('<', '\\u003c')} />
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <h1 id="intro-title">{profile.name}</h1>
+    <p class="intro-lead">{profile.introduction}</p>
+    <ul class="link-list intro-links" role="list">
+      {profile.links.map(({ label, href, detail }) => (
+        <li><a href={href} class:list={{ 'resume-link': href.endsWith('.pdf') }}>{label}{detail && <span class="link-detail"> ({detail})</span>}</a></li>
+      ))}
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+    </ul>
+  </section>
+
+  <section class="home-band home-band-tint" id="research" aria-labelledby="research-title">
+    <div class="section-grid wrap">
+      <h2 class="section-title" id="research-title">Research</h2>
+      <div class="section-content">
+        <article class="publication">
+          <p class="publication-meta"><em>{publication.journal}</em> <span aria-hidden="true">/</span> <span class="meta">{publication.citation}</span></p>
+          <h3><a href={publication.url}>{publication.title}</a></h3>
+          <p class="authors">
+            {publication.authors.map((author, index) => (
+              <>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</>
+            ))}
+          </p>
+        </article>
+        <div class="record research-record">
+          <div class="record-heading">
+            <h3>{research.institution}</h3>
+            <p class="meta">{research.period}</p>
+          </div>
+          <p class="record-role">{research.role}</p>
+          <p class="record-description">{research.description}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-band home-band-wash" id="selected-work" aria-labelledby="work-title">
+    <div class="selected-work wrap">
+      <div class="section-heading">
+        <h2 class="section-title" id="work-title">Projects</h2>
+        <a class="inline-arrow" href="/projects/">View more Projects <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <ProjectList projects={featuredProjects} featured />
+    </div>
+  </section>
+
+  <section class="home-band" id="experience" aria-labelledby="experience-title">
+    <div class="section-grid experience wrap">
+      <h2 class="section-title" id="experience-title">Experience</h2>
+      <ol class="experience-list" role="list">
+        {experience.map(({ institution, role, period, description, project }) => (
+          <li class="experience-entry">
+            <p class="meta experience-date">{period}</p>
+            <article class="experience-body">
+              <h3>{institution}</h3>
+              <p class="record-role">{role}</p>
+              <p class="record-description">{description}</p>
+              {project && <a class="inline-arrow record-link" aria-label={`Project details for ${institution}`} href={projectUrl(project)}>
+                Project details <span class="arrow" aria-hidden="true"></span>
+              </a>}
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="home-band home-band-tint" id="education" aria-labelledby="education-title">
+    <div class="section-grid wrap">
+      <h2 class="section-title" id="education-title">Education</h2>
+      <div class="section-content">
+        {education.map(({ institution, degree, period }) => (
+          <article class="record">
+            <div class="record-heading">
+              <h3>{institution}</h3>
+              <p class="meta">{period}</p>
+            </div>
+            <p class="record-role">{degree}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-band home-band-wash" id="contact" aria-labelledby="contact-title">
+    <div class="section-grid contact wrap">
+      <div class="contact-info">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+      <ContactComposer email={profile.email} />
+    </div>
+  </section>
+</SiteLayout>

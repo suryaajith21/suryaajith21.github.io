@@ -1,0 +1,32 @@
+---
+interface Props {
+  email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<form id="contact-composer" class="contact-composer" action={`mailto:${email}`} method="get">
+  <div class="contact-field">
+    <label for="contact-subject">Subject</label>
+    <input id="contact-subject" name="subject" type="text" />
+  </div>
+  <div class="contact-field">
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="body" rows="4"></textarea>
+  </div>
+  <button type="submit">Open email draft</button>
+</form>
+
+<script>
+  const composer = document.querySelector<HTMLFormElement>('#contact-composer');
+
+  composer?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const fields = new FormData(composer);
+    const subject = String(fields.get('subject') ?? '').replace(/[\r\n]+/g, ' ');
+    const body = String(fields.get('body') ?? '').replace(/\r\n?|\n/g, '\r\n');
+    window.location.href = `${composer.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

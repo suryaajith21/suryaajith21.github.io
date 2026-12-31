@@ -1,4 +1,6 @@
 ---
+import EditContent from '../EditContent.astro';
+import copy from '../../data/showcase-copy.json';
 import replay from '../../data/trial-replay.json';
 
 const titles: Record<number, string> = {
@@ -36,8 +38,8 @@ const rankings = [
 
 <div class="trial-replay">
   <div class="trial-note">
-    <h3>A synthetic patient from TREC 2022</h3>
-    <p>A 31-year-old woman develops a target-shaped rash after a trip to New Hampshire. The note records a Lyme disease diagnosis. Luna extracts search terms. Jev then scores all 20 retrieved trials for eligibility.</p>
+    <h3>{copy.trial.heading}</h3>
+    <p>{copy.trial.description} <EditContent source="showcase" entry="trial" label="trial replay text" /></p>
     <p><strong>Conditions extracted by Luna</strong> Lyme disease, early localized Lyme disease, erythema migrans, <i>Borrelia burgdorferi</i> infection, tick-borne disease.</p>
   </div>
   <fieldset>
@@ -67,7 +69,7 @@ const rankings = [
       </div>
     ))}
   </fieldset>
-  <p class="evidence-caption">Saved output for synthetic topic 202227. Titles and conditions are shortened from the presentation. The displayed grades are benchmark judgments. <a href="https://github.com/suryaajith21/reading-the-fine-print/blob/main/examples/trec-202227.json">Saved probabilities</a></p>
+  <p class="evidence-caption">{copy.trial.caption} <a href="https://github.com/suryaajith21/reading-the-fine-print/blob/main/examples/trec-202227.json">Saved probabilities</a></p>
 </div>
 
 <style>

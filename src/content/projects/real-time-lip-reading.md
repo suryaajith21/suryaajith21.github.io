@@ -3,6 +3,7 @@ title: Real-Time Lip Reading with LipNet
 summary: A TensorFlow model reads 75 silent video frames at a time. Two GRID clips show how greedy decoding gets one sentence right and drops a letter in the other.
 field: Visual speech recognition
 category: image-and-video
+section: research
 period: { start: '2023-06', end: '2023-12' }
 context: Data Analytics Internship · National University of Singapore
 tools: [TensorFlow, tf.data, OpenCV, 3D convolution, BiLSTM, CTC]

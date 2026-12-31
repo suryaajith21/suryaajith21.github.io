@@ -1,18 +1,24 @@
 # Portfolio content guide
 
+## Edit in the browser
+
+Run `npm run dev` and open the localhost URL Astro prints. The **Edit** buttons appear beside editable content on the development site. Select **Save locally** to write the change to the working copy. The production build and preview have no editing controls.
+
+The overview editor changes the same project title, summary, and metadata wherever they appear. On a case study, use **Edit** beside a heading to work on that section, or use **Edit full case study text** to work on all its Markdown. The editor preserves figures and links represented in that Markdown. A save can be reviewed in Git before release.
+
 ## Where to make changes
 
 | Section or feature | Source |
 | --- | --- |
-| Introduction, name, social links, and site description | `profile` in [src/data/profile.ts](src/data/profile.ts) |
-| Research role and publication | `research` and `publication` in [src/data/profile.ts](src/data/profile.ts) |
-| Homepage Projects section | The entries with `featuredOrder` in [src/content/projects/](src/content/projects/). [src/pages/index.astro](src/pages/index.astro) sets the heading and the **View more Projects** link. |
-| Full project archive | All Markdown entries in [src/content/projects/](src/content/projects/), grouped using [src/data/project-categories.ts](src/data/project-categories.ts) and rendered by [src/pages/projects/index.astro](src/pages/projects/index.astro) |
-| Individual project pages | The matching Markdown files, rendered by [src/pages/projects/[id].astro](src/pages/projects/%5Bid%5D.astro) |
-| Case-study examples | Titles in [project-showcases.ts](src/data/project-showcases.ts), lead examples in [ProjectFigure.astro](src/components/ProjectFigure.astro), replay components in `src/components/showcase/`, and media in `public/figures/projects/` |
-| Experience | `experience` in [src/data/profile.ts](src/data/profile.ts) |
-| Education | `education` in [src/data/profile.ts](src/data/profile.ts). The NYU entry reads from `profile.currentStudy` in the same file. |
-| Contact and footer location | `profile.email` and `profile.location` in [src/data/profile.ts](src/data/profile.ts). The form is in [ContactComposer.astro](src/components/ContactComposer.astro). |
+| Introduction, name, social links, and site description | `profile` in [site-copy.json](src/data/site-copy.json) |
+| Research role and publication | The Macquarie role is in `experience` and its paper is in `publication` in [site-copy.json](src/data/site-copy.json). Entries marked `section: research` appear in Research. |
+| Homepage Projects section | Project entries with `featuredOrder` in [src/content/projects/](src/content/projects/). The heading and archive link are in [site-copy.json](src/data/site-copy.json). |
+| Full project archive | Markdown entries with the default `projects` section, grouped using [project-categories.ts](src/data/project-categories.ts) and rendered by [the archive page](src/pages/projects/index.astro) |
+| Individual case studies | The matching Markdown files, rendered by [CaseStudy.astro](src/components/CaseStudy.astro) on the projects or research route |
+| Project previews | Image paths, captions, and alt text in [project-previews.json](src/data/project-previews.json). The preview strips under `public/figures/projects/previews/` are crops of the existing F1, neuron, constellation, penalty, and street-view report figures. |
+| Case-study examples | Editable captions and headings in [showcase-copy.json](src/data/showcase-copy.json), with saved experimental output and controls in `src/components/showcase/` |
+| Experience and education | `experience`, `education`, and `profile.currentStudy` in [site-copy.json](src/data/site-copy.json) |
+| Contact and footer location | `contact`, `profile.email`, and `profile.location` in [site-copy.json](src/data/site-copy.json). The form is in [ContactComposer.astro](src/components/ContactComposer.astro). |
 | Résumé | [public/resume.pdf](public/resume.pdf), linked from `profile.links` |
 | Navigation and theme selector | [SiteHeader.astro](src/components/SiteHeader.astro) and [global.css](src/styles/global.css). The stored theme is applied on page load by [SiteLayout.astro](src/layouts/SiteLayout.astro). |
 | Homepage layout, shared styles, and footer | [src/pages/index.astro](src/pages/index.astro), [global.css](src/styles/global.css), and [SiteLayout.astro](src/layouts/SiteLayout.astro) |
@@ -22,7 +28,8 @@
 1. **Add.** Create a Markdown file in `src/content/projects/` and fill in the template below. A lowercase, hyphenated filename such as `example-project.md` gives the page URL `/projects/example-project/`. Within each archive category, featured entries appear first, followed by dated entries newest first. Titles break ties and order undated entries.
 2. **Edit.** Update the existing file and keep its filename stable to preserve the URL. The frontmatter supplies the listing and page header. The Markdown body supplies the detail page. Keep the evaluation scope and qualifications with any results you report.
 3. **Remove.** Delete the matching Markdown file. The archive, homepage, and sitemap update at the next build. Check `experience` and the other Markdown entries for links to the deleted slug. Remove or update each reference before deploying.
-4. **Feature.** Add a positive integer `featuredOrder`. The lowest number appears first and gets the lead position. Use distinct numbers for a predictable order. Remove the field to keep the entry in the archive only.
+4. **Feature.** Add a positive integer `featuredOrder`. The lowest number appears first. Use distinct numbers for a predictable order. Remove the field to keep the entry in the archive only. Add a preview in [project-previews.json](src/data/project-previews.json) when you have a useful image from the work.
+5. **Move to Research.** Set `section: research` to list the case study in Research and serve it under `/research/`. Add a redirect in [astro.config.mjs](astro.config.mjs) when moving a published case study to another section.
 
 ### Project Markdown template
 
@@ -61,9 +68,8 @@ The trial replay combines repository probabilities with the team’s presentatio
 
 ## Update research, experience, and education
 
-- **Research role** uses the `research` object in `src/data/profile.ts`. Edit `institution`, `role`, `period`, and `description`.
 - **Publication** uses the `publication` object. Copy the title, author order, journal, and volume, article number, and year from the publisher record. Update `url` with the verified DOI or publisher link.
-- **Experience** follows the order of the `experience` array. Add, edit, or remove each record’s `institution`, `role`, `period`, and `description`. To add a project link, set `project` to the filename without `.md`. Omit the property when the role has no associated project page.
+- **Experience** follows the order of the `experience` array. Use one line in `description` for each highlight. Set `project` to the filename without `.md` to link to a case study. The Macquarie entry uses `publication: true` to link to the survey.
 - **Education** follows the `education` array. Update the NYU institution, degree, and dates in `profile.currentStudy`. Edit the other entries directly.
 
 ## Replace the résumé or change contact details

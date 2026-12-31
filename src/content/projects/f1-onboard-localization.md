@@ -7,7 +7,6 @@ context: NYU Computer Vision (CS-GY 6643)
 authors: [Tatsat Bhatnagar, Rishi Ajith]
 tools: [DINOv2, PyTorch, FFmpeg, Telemetry, Dynamic programming]
 repository: https://github.com/suryaajith21/f1-onboard-localization
-featuredOrder: 2
 ---
 
 ## Problem and data

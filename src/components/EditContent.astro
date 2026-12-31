@@ -1,0 +1,16 @@
+---
+interface Props {
+  source: 'site' | 'project' | 'markdown' | 'showcase' | 'preview';
+  entry: string;
+  section?: string;
+  label: string;
+}
+
+const { source, entry, section, label } = Astro.props;
+const local = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname);
+---
+
+{local && (
+  <button type="button" class="local-edit" data-edit-source={source} data-edit-key={entry}
+    data-edit-section={section} data-edit-label={label} aria-label={`Edit ${label}`}>Edit</button>
+)}

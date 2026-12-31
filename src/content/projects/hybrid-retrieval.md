@@ -6,6 +6,7 @@ category: retrieval-and-sequences
 period: { start: '2025-12', end: '2026-04' }
 tools: [BM25, ChromaDB, NetworkX, Ollama, FastAPI, MCP]
 repository: https://github.com/suryaajith21/local-rag-mlops
+featuredOrder: 2
 ---
 
 ## Indexing technical PDFs

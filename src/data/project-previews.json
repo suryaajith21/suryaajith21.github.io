@@ -1,0 +1,68 @@
+{
+  "reading-the-fine-print": {
+    "image": "showcase/trial-cost-quality.webp",
+    "width": 1100,
+    "height": 501,
+    "plot": true,
+    "alt": "Cost versus ranking quality for six clinical trial reranking approaches",
+    "caption": "Held-out trial rankings by cost and quality"
+  },
+  "f1-onboard-localization": {
+    "image": "previews/f1-onboard.webp",
+    "width": 550,
+    "height": 250,
+    "alt": "Formula 1 onboard frame looking down the track at the Italian Grand Prix",
+    "caption": "Onboard input from the Italian Grand Prix"
+  },
+  "symbolic-music-scaling": {
+    "image": "showcase/music-best-training.webp",
+    "width": 1134,
+    "height": 560,
+    "plot": true,
+    "alt": "Validation loss falling during training of the 206.64-million-parameter music Transformer",
+    "caption": "Training log for the 206.64M-parameter model"
+  },
+  "hybrid-retrieval": {
+    "image": "showcase/rag-context.webp",
+    "width": 1134,
+    "height": 567,
+    "plot": true,
+    "alt": "Context precision and recall by question type, with the lowest recall on multihop questions",
+    "caption": "Context precision and recall across question types"
+  },
+  "nyc-street-view-geolocation": {
+    "image": "previews/street-views.webp",
+    "width": 545,
+    "height": 250,
+    "alt": "A rendered Manhattan storefront view beside yellow line segments used to estimate street bearings",
+    "caption": "Reprojected street view and line detections"
+  },
+  "constellation-localization": {
+    "image": "previews/sky-mosaics.webp",
+    "width": 545,
+    "height": 250,
+    "alt": "Orion and Corona Australis outlines matched to grayscale star mosaics",
+    "caption": "Predicted Orion and Corona Australis outlines"
+  },
+  "penalty-kick-direction": {
+    "image": "previews/penalty-frames.webp",
+    "width": 550,
+    "height": 250,
+    "alt": "A broadcast penalty frame with detected player boxes beside a close-up of the kicker’s pose",
+    "caption": "Player localization and pose from a broadcast frame"
+  },
+  "cross-modal-neuron-matching": {
+    "image": "previews/neuron-matches.webp",
+    "width": 550,
+    "height": 250,
+    "alt": "In-vivo cells, a registered footprint in ex-vivo tissue, and their overlaid correspondences",
+    "caption": "Registered microscopy views and matched cells"
+  },
+  "computer-vision-notebooks": {
+    "image": "showcase/cv-panorama.webp",
+    "width": 1440,
+    "height": 417,
+    "alt": "A cobblestone passage stitched into a panorama from six source frames",
+    "caption": "A panorama stitched from six frames"
+  }
+}

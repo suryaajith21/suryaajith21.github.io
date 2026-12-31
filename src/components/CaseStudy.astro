@@ -1,0 +1,69 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import EditContent from './EditContent.astro';
+import ProjectFigure from './ProjectFigure.astro';
+import { projectShowcaseTitles } from '../data/project-showcases';
+import { projectCategories } from '../data/project-categories';
+import copy from '../data/site-copy.json';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { formatPeriod } from '../lib/projects';
+import '../styles/projects.css';
+
+interface Props { project: CollectionEntry<'projects'> }
+
+const { project } = Astro.props;
+const { title, summary, field, period, context, tools, authors, repository, category, section } = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter(({ depth }) => depth === 2);
+const showcase = projectShowcaseTitles[project.id];
+const isResearch = section === 'research';
+const parentUrl = isResearch ? '/#research' : '/projects/';
+const parentLabel = isResearch ? copy.headings.research : copy.archive.title;
+const labels = copy.caseStudy;
+const local = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname);
+---
+
+<SiteLayout title={title} description={summary}>
+  <article class="project-page">
+    <header class="page-heading" id="project-heading">
+      <a class="inline-arrow back-link" href={parentUrl}><span class="arrow arrow-back" aria-hidden="true"></span>{parentLabel}</a>
+      <h1>{title} <EditContent source="project" entry={project.id} label="case study overview" /></h1>
+      <p class="page-lead">{summary}</p>
+      <div class="case-heading-meta">
+        <p>{field}{period && <><span aria-hidden="true"> · </span>{formatPeriod(period.start, period.end)}</>}</p>
+        {repository && <a class="inline-arrow" href={repository}>{labels.github} <span class="arrow" aria-hidden="true"></span></a>}
+        {sections.length > 1 && <a class="case-jump" href="#project-sections">{labels.contents}</a>}
+      </div>
+    </header>
+    <div class="section-grid case-layout">
+      <ProjectFigure projectId={project.id} />
+      <aside class="project-facts">
+        {(context || tools || authors) && (
+          <dl>
+            {context && <div><dt>{labels.context}</dt><dd>{context}</dd></div>}
+            {authors && <div><dt>{labels.authors}</dt><dd>{authors.join(', ')}</dd></div>}
+            {tools && <div><dt>{labels.methods}</dt><dd>{tools.join(', ')}</dd></div>}
+          </dl>
+        )}
+        <EditContent source="site" entry="caseStudy" label="case study labels" />
+        {(showcase || sections.length > 1) && (
+          <nav class="case-contents" id="project-sections" aria-label={labels.contents}>
+            <p>{labels.contents}</p>
+            <ul role="list">
+              {showcase && <li><a href="#project-showcase">{labels.examples}</a></li>}
+              {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+            </ul>
+          </nav>
+        )}
+      </aside>
+      <div class="prose" data-edit-markdown={local ? project.id : undefined}>
+        <EditContent source="markdown" entry={project.id} section="all" label="full case study text" />
+        <Content />
+        <nav class="case-return" aria-label="Continue browsing">
+          <a class="inline-arrow" href={isResearch ? '/#research' : `/projects/#${category}`}><span class="arrow arrow-back" aria-hidden="true"></span>{isResearch ? parentLabel : projectCategories[category]}</a>
+          <a href="#project-heading">{labels.top}</a>
+        </nav>
+      </div>
+    </div>
+  </article>
+</SiteLayout>

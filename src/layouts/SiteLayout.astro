@@ -1,6 +1,9 @@
 ---
 import { profile } from '../data/profile';
 import SiteHeader from '../components/SiteHeader.astro';
+import EditContent from '../components/EditContent.astro';
+import LocalEditor from '../components/LocalEditor.astro';
+import copy from '../data/site-copy.json';
 import '../styles/global.css';
 
 interface Props {
@@ -13,6 +16,7 @@ interface Props {
 const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
 const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Machine Learning & AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const local = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname);
 ---
 
 <!doctype html>
@@ -48,8 +52,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="site-footer wrap">
       <a class="wordmark" href="/">{profile.name}</a>
-      <span>{profile.location}</span>
-      <a class="footer-contact" href="/#contact">Contact</a>
+      <span>{profile.location} <EditContent source="site" entry="profile.location" label="footer location" /></span>
+      <a class="footer-contact" href="/#contact">{copy.headings.contact}</a>
     </footer>
+    {local && <LocalEditor />}
   </body>
 </html>

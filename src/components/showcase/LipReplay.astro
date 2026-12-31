@@ -1,4 +1,6 @@
 ---
+import EditContent from '../EditContent.astro';
+import copy from '../../data/showcase-copy.json';
 import examples from '../../data/lip-showcase.json';
 const media = '/figures/projects/showcase/';
 ---
@@ -17,10 +19,10 @@ const media = '/figures/projects/showcase/';
           <div><dt>GRID reference</dt><dd>{example.target}</dd></div>
         </dl>
       </lip-clip>
-      <figcaption>Talker 1, clip <code>{example.clip}</code>. The video shows the grayscale mouth crop supplied to the checkpoint before intensity normalization.</figcaption>
+      <figcaption>Talker 1, clip <code>{example.clip}</code>. {copy.lip.caption}</figcaption>
     </figure>
   ))}
-  <p class="evidence-caption">Playback reveals characters at their saved decoder steps. The model processed the full clip before playback, so the reveal times can differ from when each sound was spoken. Video crops adapted from Cooke, Barker, Cunningham and Shao’s <a href="https://zenodo.org/records/3625687">GRID Audio-Visual Speech Corpus</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  <p class="evidence-caption">{copy.lip.description} <a href="https://zenodo.org/records/3625687">GRID Audio-Visual Speech Corpus</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <EditContent source="showcase" entry="lip" label="playback captions" /></p>
 </div>
 
 <script>

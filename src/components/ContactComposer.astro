@@ -1,4 +1,7 @@
 ---
+import EditContent from './EditContent.astro';
+import copy from '../data/site-copy.json';
+
 interface Props {
   email: string;
 }
@@ -8,14 +11,17 @@ const { email } = Astro.props;
 
 <form id="contact-composer" class="contact-composer" action={`mailto:${email}`} method="get">
   <div class="contact-field">
-    <label for="contact-subject">Subject</label>
+    <label for="contact-subject">{copy.contact.subject}</label>
     <input id="contact-subject" name="subject" type="text" />
   </div>
   <div class="contact-field">
-    <label for="contact-message">Message</label>
+    <label for="contact-message">{copy.contact.message}</label>
     <textarea id="contact-message" name="body" rows="4"></textarea>
   </div>
-  <button type="submit">Open email draft</button>
+  <div>
+    <button type="submit">{copy.contact.submit}</button>
+    <EditContent source="site" entry="contact" label="contact form labels" />
+  </div>
 </form>
 
 <script>

@@ -1,0 +1,19 @@
+---
+import logic from '../local/editor.js?raw';
+import styles from '../local/editor.css?raw';
+---
+
+<style is:inline set:html={styles}></style>
+<dialog id="local-editor" aria-labelledby="local-editor-title">
+  <form>
+    <h2 id="local-editor-title">Edit text</h2>
+    <p class="local-editor-note">Changes are saved to this local project.</p>
+    <div data-edit-fields></div>
+    <p data-edit-status role="status"></p>
+    <div class="local-editor-actions">
+      <button type="button" data-edit-cancel>Cancel</button>
+      <button type="submit" disabled>Save locally</button>
+    </div>
+  </form>
+</dialog>
+<script is:inline set:html={logic}></script>

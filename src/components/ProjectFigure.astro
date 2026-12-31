@@ -1,4 +1,6 @@
 ---
+import EditContent from './EditContent.astro';
+import copy from '../data/showcase-copy.json';
 import EvidenceImage from './showcase/EvidenceImage.astro';
 import F1LapReplay from './showcase/F1LapReplay.astro';
 import LipReplay from './showcase/LipReplay.astro';
@@ -17,7 +19,7 @@ const title = projectShowcaseTitles[projectId];
 
 {title && (
   <section class="case-showcase" id="project-showcase" aria-labelledby="project-showcase-title">
-    <h2 id="project-showcase-title">{title}</h2>
+    <h2 id="project-showcase-title">{title} <EditContent source="showcase" entry={`titles.${projectId}`} label="showcase heading" /></h2>
 
     {projectId === 'reading-the-fine-print' && <TrialReplay />}
     {projectId === 'hybrid-retrieval' && <RagReplay />}
@@ -27,10 +29,10 @@ const title = projectShowcaseTitles[projectId];
       <>
         <EvidenceImage
           src={`${media}f1-inputs.webp`} width={972} height={404} eager
-          alt="An Italian Grand Prix onboard frame beside its upper-half retrieval crop and its downsampled full-frame ego-motion input."
-          caption="One training frame from the Italian GP. Retrieval sees the top half at 5 fps. Ego-motion uses the full view at 25 fps. Project report, Figure 1a–c."
+          alt={copy.figures["f1-inputs"].alt}
+          caption={copy.figures["f1-inputs"].caption} editKey="figures.f1-inputs"
         />
-        <h3>Scrub telemetry against the lap simulator</h3>
+        <h3>{copy.f1.heading} <EditContent source="showcase" entry="f1" label="lap replay description" /></h3>
         <F1LapReplay />
       </>
     )}
@@ -46,7 +48,7 @@ const title = projectShowcaseTitles[projectId];
             </div>
           ))}
         </div>
-        <figcaption>The four original 90° views for training location 5. The storefront and street appear across neighboring faces. Project report, Figure 1a.</figcaption>
+        <figcaption>{copy.nyc.caption} <EditContent source="showcase" entry="nyc" label="compass image caption" /></figcaption>
       </figure>
     )}
 
@@ -54,13 +56,13 @@ const title = projectShowcaseTitles[projectId];
       <>
         <EvidenceImage
           src={`${media}kick-input.webp`} width={1016} height={282} eager
-          alt="A labeled penalty clip with kicker and goalkeeper detection boxes, beside pose overlays on the two player crops."
-          caption="Final frame of a labeled clip. The role detector finds the two players, and RTMPose estimates 26 keypoints per crop. Project report, Figure 2a–c."
+          alt={copy.figures["kick-input"].alt}
+          caption={copy.figures["kick-input"].caption} editKey="figures.kick-input"
         />
         <EvidenceImage
           src={`${media}kick-frames.webp`} width={766} height={180}
-          alt="Eight frames of a kicker approaching the ball, shown from roughly 0.60 seconds to 0.04 seconds before the final frame."
-          caption="Every second frame of one 16-frame VideoMAE input. The tracked window follows the kicker up to the pre-contact cutoff. Project report, Figure 2d."
+          alt={copy.figures["kick-frames"].alt}
+          caption={copy.figures["kick-frames"].caption} editKey="figures.kick-frames"
         />
       </>
     )}
@@ -68,32 +70,32 @@ const title = projectShowcaseTitles[projectId];
     {projectId === 'cross-modal-neuron-matching' && (
       <EvidenceImage
         src={`${media}neuron-own.webp`} width={1076} height={308} eager
-        alt="Three microscopy panels showing in-vivo masks, a registered ex-vivo footprint, and the image overlay with 39 reported cell pairs."
-        caption="A test region registered by its own search. Left, masks in the in-vivo crop. Center, the registered footprint on the ex-vivo section. Right, circles mark the 39 submitted pairs where green and magenta signals coincide. Project report, Figure 5a–c."
+        alt={copy.figures["neuron-own"].alt}
+        caption={copy.figures["neuron-own"].caption} editKey="figures.neuron-own"
       />
     )}
 
     {projectId === 'constellation-localization' && (
       <EvidenceImage
         src={`${media}stars-predictions.webp`} width={1086} height={556} eager
-        alt="Two validation sky mosaics with the submitted Orion and Corona Australis patterns overlaid in yellow."
-        caption="Submitted outputs inspected without ground-truth labels. The left scene’s star catalog supported Orion. The right scene’s weaker catalog required triangulating localized patches to identify Corona Australis. Project report, Figure 4."
+        alt={copy.figures["stars-predictions"].alt}
+        caption={copy.figures["stars-predictions"].caption} editKey="figures.stars-predictions"
       />
     )}
 
     {projectId === 'symbolic-music-scaling' && (
       <EvidenceImage
         src="/figures/projects/music-scaling.webp" width={885} height={634} eager
-        alt="Log-log plot of validation cross-entropy against parameter count. The Transformer curve starts above the LSTM curve, then falls faster."
-        caption="Saved Phase 1 notebook output. Both model families received a target budget of 100 million character tokens. Fitted exponents were 0.0828 for the Transformer and 0.0313 for the LSTM."
+        alt={copy.figures["music-scaling"].alt}
+        caption={copy.figures["music-scaling"].caption} editKey="figures.music-scaling"
       />
     )}
 
     {projectId === 'computer-vision-notebooks' && (
       <EvidenceImage
         src={`${media}cv-panorama.webp`} width={1440} height={417} eager
-        alt="Saved result of stitching a set of overlapping photographs into one panorama."
-        caption="Saved notebook output from the six-image stitching experiment. Pairwise estimates are composed into a common frame before warping and blending."
+        alt={copy.figures["cv-panorama"].alt}
+        caption={copy.figures["cv-panorama"].caption} editKey="figures.cv-panorama"
       />
     )}
   </section>

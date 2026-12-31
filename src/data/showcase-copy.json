@@ -1,0 +1,71 @@
+{
+  "titles": {
+    "computer-vision-notebooks": "From six frames to one panorama",
+    "constellation-localization": "Two constellations found in validation skies",
+    "cross-modal-neuron-matching": "Neuron pairs mapped across two images",
+    "f1-onboard-localization": "How the F1 localizer reads a lap",
+    "hybrid-retrieval": "Inspect the system’s saved answers",
+    "nyc-street-view-geolocation": "Four photographs of one Manhattan location",
+    "penalty-kick-direction": "What the model sees before the kick",
+    "reading-the-fine-print": "Replay a clinical-trial ranking",
+    "real-time-lip-reading": "Play two clips and read the decoded text",
+    "symbolic-music-scaling": "The Transformer and LSTM scaling curves"
+  },
+  "figures": {
+    "f1-inputs": {
+      "alt": "An Italian Grand Prix onboard frame beside its upper-half retrieval crop and its downsampled full-frame ego-motion input.",
+      "caption": "One training frame from the Italian GP. Retrieval sees the top half at 5 fps. Ego-motion uses the full view at 25 fps. Project report, Figure 1a–c."
+    },
+    "kick-input": {
+      "alt": "A labeled penalty clip with kicker and goalkeeper detection boxes, beside pose overlays on the two player crops.",
+      "caption": "Final frame of a labeled clip. The role detector finds the two players, and RTMPose estimates 26 keypoints per crop. Project report, Figure 2a–c."
+    },
+    "kick-frames": {
+      "alt": "Eight frames of a kicker approaching the ball, shown from roughly 0.60 seconds to 0.04 seconds before the final frame.",
+      "caption": "Every second frame of one 16-frame VideoMAE input. The tracked window follows the kicker up to the pre-contact cutoff. Project report, Figure 2d."
+    },
+    "neuron-own": {
+      "alt": "Three microscopy panels showing in-vivo masks, a registered ex-vivo footprint, and the image overlay with 39 reported cell pairs.",
+      "caption": "A test region registered by its own search. Left, masks in the in-vivo crop. Center, the registered footprint on the ex-vivo section. Right, circles mark the 39 submitted pairs where green and magenta signals coincide. Project report, Figure 5a–c."
+    },
+    "stars-predictions": {
+      "alt": "Two validation sky mosaics with the submitted Orion and Corona Australis patterns overlaid in yellow.",
+      "caption": "Submitted outputs inspected without ground-truth labels. The left scene’s star catalog supported Orion. The right scene’s weaker catalog required triangulating localized patches to identify Corona Australis. Project report, Figure 4."
+    },
+    "music-scaling": {
+      "alt": "Log-log plot of validation cross-entropy against parameter count. The Transformer curve starts above the LSTM curve, then falls faster.",
+      "caption": "Saved Phase 1 notebook output. Both model families received a target budget of 100 million character tokens. Fitted exponents were 0.0828 for the Transformer and 0.0313 for the LSTM."
+    },
+    "cv-panorama": {
+      "alt": "Saved result of stitching a set of overlapping photographs into one panorama.",
+      "caption": "Saved notebook output from the six-image stitching experiment. Pairwise estimates are composed into a common frame before warping and blending."
+    }
+  },
+  "nyc": {
+    "caption": "The four original 90° views for training location 5. The storefront and street appear across neighboring faces. Project report, Figure 1a."
+  },
+  "f1": {
+    "heading": "Scrub telemetry against the lap simulator",
+    "caption": "Hungarian GP, a training circuit. The cursor advances by distance, independent of car speed. Both traces are estimates digitized from Figure 4 of the report and rounded to 5 km/h."
+  },
+  "lip": {
+    "caption": "The video shows the grayscale mouth crop supplied to the checkpoint before intensity normalization.",
+    "description": "Playback reveals characters at their saved decoder steps. The model processed the full clip before playback, so the reveal times can differ from when each sound was spoken. Video crops adapted from Cooke, Barker, Cunningham and Shao’s"
+  },
+  "trial": {
+    "heading": "A synthetic patient from TREC 2022",
+    "description": "A 31-year-old woman develops a target-shaped rash after a trip to New Hampshire. The note records a Lyme disease diagnosis. Luna extracts search terms. Jev then scores all 20 retrieved trials for eligibility.",
+    "caption": "Saved output for synthetic topic 202227. Titles and conditions are shortened from the presentation. The displayed grades are benchmark judgments."
+  },
+  "rag": {
+    "observations": [
+      "The answer drifts into image patches and learned embeddings. The reference describes sinusoidal encodings for sequence tokens in the original Transformer.",
+      "The judge assigned 1.00 faithfulness even though the answer divides by d. The reference divides by the square root of the key dimension.",
+      "The answer abstained on a question the benchmark expected the two papers to answer. This row received zero context recall.",
+      "The model gave the same abstention when the price really was outside the corpus. Here the judge gave full faithfulness and zero answer relevancy."
+    ],
+    "caption": "Four rows from the saved V2 evaluation. Answers and reference text are reproduced as logged.",
+    "heading": "What the indexed graph linked",
+    "graphCaption": "Six relationships extracted during ingestion. The retriever matches entity names and fetches passages attached to those nodes."
+  }
+}

@@ -1,12 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import ContactComposer from '../components/ContactComposer.astro';
+import EditContent from '../components/EditContent.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { education, experience, profile, publication, research } from '../data/profile';
+import copy from '../data/site-copy.json';
+import { education, experience, profile, publication } from '../data/profile';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { projectUrl } from '../lib/projects';
 
-const featuredProjects = (await getCollection('projects'))
+const projects = await getCollection('projects');
+const researchProjects = projects.filter(({ data }) => data.section === 'research');
+const introduction = profile.introduction.split(/\r?\n(?:[ \t]*\r?\n)+/);
+const publicationAppointment = experience.find((entry) => entry.publication);
+const publicationAppointmentId = 'macquarie-research';
+const featuredProjects = projects.filter(({ data }) => data.section === 'projects')
   .flatMap((project) => project.data.featuredOrder === undefined
     ? []
     : [{ project, order: project.data.featuredOrder }])
@@ -24,26 +31,37 @@ const identity = {
     sameAs: profile.links.filter(({ href }) => href.startsWith('https://')).map(({ href }) => href),
   },
 };
+const { headings, home } = copy;
+const local = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname);
 ---
 
 <SiteLayout fullWidth>
   <script type="application/ld+json" set:html={JSON.stringify(identity).replaceAll('<', '\\u003c')} />
   <section class="intro wrap" aria-labelledby="intro-title">
-    <h1 id="intro-title">{profile.name}</h1>
-    <p class="intro-lead">{profile.introduction}</p>
+    <h1 id="intro-title">{profile.name} <EditContent source="site" entry="profile.name" label="name" /></h1>
+    {introduction.map((paragraph, index) => (
+      <p class="intro-lead">{paragraph}{index === introduction.length - 1 && (
+        <> <EditContent source="site" entry="profile.introduction" label="introduction" /></>
+      )}</p>
+    ))}
     <ul class="link-list intro-links" role="list">
       {profile.links.map(({ label, href, detail }) => (
         <li><a href={href} class:list={{ 'resume-link': href.endsWith('.pdf') }}>{label}{detail && <span class="link-detail"> ({detail})</span>}</a></li>
       ))}
-      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><a href={`mailto:${profile.email}`}>{home.emailLink}</a></li>
     </ul>
+    {local && <div class="local-edit-group">
+      <EditContent source="site" entry="profile.links" label="profile links" />
+      <EditContent source="site" entry="home" label="homepage link labels" />
+      <EditContent source="site" entry="profile.description" label="site description" />
+    </div>}
   </section>
 
   <section class="home-band home-band-tint" id="research" aria-labelledby="research-title">
     <div class="section-grid wrap">
-      <h2 class="section-title" id="research-title">Research</h2>
+      <h2 class="section-title" id="research-title">{headings.research} <EditContent source="site" entry="headings" label="site section labels" /></h2>
       <div class="section-content">
-        <article class="publication">
+        <article class="publication" id="genai-survey">
           <p class="publication-meta"><em>{publication.journal}</em> <span aria-hidden="true">/</span> <span class="meta">{publication.citation}</span></p>
           <h3><a href={publication.url}>{publication.title}</a></h3>
           <p class="authors">
@@ -51,15 +69,18 @@ const identity = {
               <>{index > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</>
             ))}
           </p>
+          {publicationAppointment && (
+            <p class="publication-origin">{home.publicationOrigin} <a href={`#${publicationAppointmentId}`}>{publicationAppointment.institution}</a>. <EditContent source="site" entry="publication" label="publication" /></p>
+          )}
+          {!publicationAppointment && <EditContent source="site" entry="publication" label="publication" />}
         </article>
-        <div class="record research-record">
-          <div class="record-heading">
-            <h3>{research.institution}</h3>
-            <p class="meta">{research.period}</p>
-          </div>
-          <p class="record-role">{research.role}</p>
-          <p class="record-description">{research.description}</p>
-        </div>
+        {researchProjects.map(({ id, data }) => (
+          <article class="record research-case" id={id}>
+            <h3><a href={projectUrl(id, data.section)}>{data.title} <span class="arrow" aria-hidden="true"></span></a></h3>
+            {data.context && <p class="record-role">{data.context}</p>}
+            <p class="record-description">{data.summary} <EditContent source="project" entry={id} label={`${data.title} overview`} /></p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -67,8 +88,8 @@ const identity = {
   <section class="home-band home-band-wash" id="selected-work" aria-labelledby="work-title">
     <div class="selected-work wrap">
       <div class="section-heading">
-        <h2 class="section-title" id="work-title">Projects</h2>
-        <a class="inline-arrow" href="/projects/">View more Projects <span class="arrow" aria-hidden="true"></span></a>
+        <h2 class="section-title" id="work-title">{headings.projects} <EditContent source="site" entry="headings.projects" label="projects heading" /></h2>
+        <a class="inline-arrow" href="/projects/">{home.archiveLink} <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <ProjectList projects={featuredProjects} featured />
     </div>
@@ -76,36 +97,51 @@ const identity = {
 
   <section class="home-band" id="experience" aria-labelledby="experience-title">
     <div class="section-grid experience wrap">
-      <h2 class="section-title" id="experience-title">Experience</h2>
+      <h2 class="section-title" id="experience-title">{headings.experience} <EditContent source="site" entry="headings.experience" label="experience heading" /></h2>
       <ol class="experience-list" role="list">
-        {experience.map(({ institution, role, period, description, project }) => (
-          <li class="experience-entry">
-            <p class="meta experience-date">{period}</p>
-            <article class="experience-body">
-              <h3>{institution}</h3>
-              <p class="record-role">{role}</p>
-              <p class="record-description">{description}</p>
-              {project && <a class="inline-arrow record-link" aria-label={`Project details for ${institution}`} href={projectUrl(project)}>
-                Project details <span class="arrow" aria-hidden="true"></span>
-              </a>}
-            </article>
-          </li>
-        ))}
+        {experience.map((entry, index) => {
+          const { institution, role, period, description, project } = entry;
+          const relatedProject = projects.find(({ id }) => id === project);
+          const highlights = description.split(/\r?\n/).map((line) => line.trim().replace(/^[•-]\s+/, '')).filter(Boolean);
+          return (
+            <li class="experience-entry" id={entry.publication ? publicationAppointmentId : undefined}>
+              <article>
+                <div class="experience-heading">
+                  <div>
+                    <h3>{institution} <EditContent source="site" entry={`experience.${index}`} label={`${institution} experience`} /></h3>
+                    <p class="record-role">{role}</p>
+                  </div>
+                  <p class="meta experience-date">{period}</p>
+                </div>
+                <ul class="experience-highlights">
+                  {highlights.map((highlight) => <li>{highlight}</li>)}
+                </ul>
+                {entry.publication && <a class="inline-arrow record-link" href="#genai-survey">
+                  {home.experiencePublicationLink} <span class="arrow" aria-hidden="true"></span>
+                </a>}
+                {relatedProject && <a class="inline-arrow record-link" aria-label={`${home.experienceProjectLink} for ${institution}`}
+                  href={projectUrl(relatedProject.id, relatedProject.data.section)}>
+                  {home.experienceProjectLink} <span class="arrow" aria-hidden="true"></span>
+                </a>}
+              </article>
+            </li>
+          );
+        })}
       </ol>
     </div>
   </section>
 
   <section class="home-band home-band-tint" id="education" aria-labelledby="education-title">
     <div class="section-grid wrap">
-      <h2 class="section-title" id="education-title">Education</h2>
+      <h2 class="section-title" id="education-title">{headings.education} <EditContent source="site" entry="headings.education" label="education heading" /></h2>
       <div class="section-content">
-        {education.map(({ institution, degree, period }) => (
+        {education.map(({ institution, degree, period }, index) => (
           <article class="record">
             <div class="record-heading">
               <h3>{institution}</h3>
               <p class="meta">{period}</p>
             </div>
-            <p class="record-role">{degree}</p>
+            <p class="record-role">{degree} <EditContent source="site" entry={index === 0 ? 'profile.currentStudy' : `education.${index - 1}`} label={`${institution} education`} /></p>
           </article>
         ))}
       </div>
@@ -115,10 +151,15 @@ const identity = {
   <section class="home-band home-band-wash" id="contact" aria-labelledby="contact-title">
     <div class="section-grid contact wrap">
       <div class="contact-info">
-        <h2 class="section-title" id="contact-title">Contact</h2>
-        <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <h2 class="section-title" id="contact-title">{headings.contact} <EditContent source="site" entry="headings.contact" label="contact heading" /></h2>
+        <div><a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a> <EditContent source="site" entry="profile.email" label="email address" /></div>
       </div>
       <ContactComposer email={profile.email} />
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .research-case h3 a { color: var(--ink); }
+  .research-case .record-role { text-wrap: pretty; }
+</style>

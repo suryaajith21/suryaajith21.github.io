@@ -1,12 +1,13 @@
 ---
 import { profile } from '../data/profile';
+import copy from '../data/site-copy.json';
 
 const path = Astro.url.pathname;
 const navigation = [
-  { label: 'Research', href: '/#research', section: 'research' },
-  { label: 'Projects', href: '/projects/', section: 'selected-work' },
-  { label: 'Experience', href: '/#experience', section: 'experience' },
-  { label: 'Contact', href: '/#contact', section: 'contact' },
+  { label: copy.headings.research, href: '/#research', section: 'research' },
+  { label: copy.headings.projects, href: '/projects/', section: 'selected-work' },
+  { label: copy.headings.experience, href: '/#experience', section: 'experience' },
+  { label: copy.headings.contact, href: '/#contact', section: 'contact' },
 ];
 ---
 
@@ -19,7 +20,9 @@ const navigation = [
     <nav class="site-nav" aria-label="Main navigation" data-home={path === '/' ? '' : undefined}>
       {navigation.map(({ label, href, section }) => (
         <a href={href} data-section={section} aria-current={
-          href === path ? 'page' : href === '/projects/' && path.startsWith(href) ? 'location' : undefined
+          href === path ? 'page'
+            : (href === '/projects/' && path.startsWith(href)) || (section === 'research' && path.startsWith('/research/'))
+              ? 'location' : undefined
         }>{label}</a>
       ))}
     </nav>

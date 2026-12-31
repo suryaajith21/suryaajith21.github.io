@@ -14,6 +14,6 @@ export function formatPeriod(start: string, end: string) {
   return `${startMonth} ${startYear} – ${endMonth} ${endYear}`;
 }
 
-export function projectUrl(id: string) {
-  return `/projects/${id}/`;
+export function projectUrl(id: string, section: 'projects' | 'research' = 'projects') {
+  return `/${section}/${id}/`;
 }

@@ -1,4 +1,5 @@
 ---
+import copy from '../../data/showcase-copy.json';
 import samples from '../../data/f1-speed-traces.json';
 
 const first = samples[0];
@@ -37,7 +38,7 @@ const line = (key: 'telemetry' | 'simulation') => samples.map((sample) => `${x(s
       <div><dt><span class="lap-key lap-key-dashed" aria-hidden="true"></span> Lap simulation</dt><dd data-simulation>{first.simulation} km/h</dd></div>
     </dl>
   </f1-speed-replay>
-  <figcaption>Hungarian GP, a training circuit. The cursor advances by distance, independent of car speed. Both traces are estimates digitized from Figure 4 of the report and rounded to 5 km/h. <a href="/figures/projects/showcase/f1-hungary.webp">Original speed plot</a></figcaption>
+  <figcaption>{copy.f1.caption} <a href="/figures/projects/showcase/f1-hungary.webp">Original speed plot</a></figcaption>
 </figure>
 
 <script>

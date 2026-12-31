@@ -1,8 +1,6 @@
-export const projectCategories = {
-  'retrieval-and-sequences': 'Retrieval and sequence modeling',
-  'visual-localization': 'Visual localization',
-  'image-and-video': 'Image and video analysis',
-} as const;
+import copy from './site-copy.json';
+
+export const projectCategories = copy.categories;
 
 export const projectCategoryIds = [
   'retrieval-and-sequences',

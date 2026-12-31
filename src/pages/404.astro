@@ -1,14 +1,16 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import EditContent from '../components/EditContent.astro';
+import copy from '../data/site-copy.json';
 ---
 
-<SiteLayout title="Page not found" noindex>
+<SiteLayout title={copy.error.title} noindex>
   <div class="page-heading error-page">
-    <h1>Page not found</h1>
-    <p class="page-lead">That page may have moved. Try the homepage or the project archive.</p>
+    <h1>{copy.error.title} <EditContent source="site" entry="error" label="missing page text" /></h1>
+    <p class="page-lead">{copy.error.description}</p>
     <ul class="link-list" role="list">
-      <li><a href="/">Home</a></li>
-      <li><a href="/projects/">Project archive</a></li>
+      <li><a href="/">{copy.archive.homeLink}</a></li>
+      <li><a href="/projects/">{copy.archive.title}</a></li>
     </ul>
   </div>
 </SiteLayout>

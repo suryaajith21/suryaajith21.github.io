@@ -1,0 +1,115 @@
+{
+  "profile": {
+    "name": "Rishi Ajith",
+    "introduction": "Hi, I’m Rishi! I’m currently a master’s student in Computer Science at NYU Tandon, interested in both the research and engineering sides of machine learning. My work primarily revolves around applied AI, deep learning, and computer vision.\n\nI’m also excited by the future prospects of AI changing the way we interact with the digital world, making it a more natural extension of ourselves.",
+    "currentStudy": {
+      "fullInstitution": "New York University · Tandon School of Engineering",
+      "degree": "MS in Computer Science",
+      "start": "Sep 2025",
+      "graduation": "May 2027 (expected)"
+    },
+    "description": "Rishi Ajith is an MS Computer Science student at NYU Tandon working on machine learning, information retrieval, and sequence modeling.",
+    "location": "Brooklyn, NY",
+    "email": "suryaajith21@gmail.com",
+    "links": [
+      {
+        "label": "Résumé",
+        "href": "/resume.pdf",
+        "detail": "PDF"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/suryaajith21"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/rishiajith21"
+      }
+    ]
+  },
+  "publication": {
+    "title": "A comprehensive review of use cases, misuses, and potential mitigation techniques in generative artificial intelligence",
+    "authors": [
+      "Kalp Patel",
+      "Rishi Ajith",
+      "Surendrabikram Thapa",
+      "Surabhi Adhikari",
+      "M. Tanveer",
+      "Usman Naseem"
+    ],
+    "journal": "Neural Networks",
+    "citation": "Vol. 202 · Article 109073 · 2026",
+    "url": "https://doi.org/10.1016/j.neunet.2026.109073"
+  },
+  "experience": [
+    {
+      "institution": "Macquarie University",
+      "role": "Research Assistant",
+      "period": "May 2024 – Aug 2025",
+      "description": "Reviewed more than 300 papers to build a common framework for comparing generative AI methods, applications, risks, and mitigations.\nCo-authored the resulting survey, published in Neural Networks.",
+      "publication": true
+    },
+    {
+      "institution": "Phonato Studios",
+      "role": "Data Science Intern",
+      "period": "Jun – Dec 2024",
+      "description": "Built weekly Python and pandas reports on player retention, daily active users, and revenue per daily active user.\nCompared advertising performance across at least five countries to guide spending toward markets with stronger returns.\nTrained gradient-boosted trees on 90 days of player sessions. The model reached about 80% recall for at-risk players in the internship evaluation and informed targeted push notifications."
+    },
+    {
+      "institution": "National University of Singapore",
+      "role": "Data Analytics Intern",
+      "period": "Jun – Dec 2023",
+      "description": "Implemented LipNet in TensorFlow to transcribe silent video using 3D convolutions, bidirectional LSTMs, and connectionist temporal classification.\nParallelized GRID clip loading with tf.data and built an OpenCV webcam demo that updates the transcript from a rolling window of frames.",
+      "project": "real-time-lip-reading"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Vellore Institute of Technology",
+      "degree": "BTech in Computer Science and Engineering",
+      "period": "Sep 2020 – Jun 2024"
+    }
+  ],
+  "headings": {
+    "research": "Research",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "home": {
+    "archiveLink": "View project archive",
+    "emailLink": "Email",
+    "experienceProjectLink": "Research details",
+    "experiencePublicationLink": "Related publication",
+    "publicationOrigin": "From my research appointment at"
+  },
+  "archive": {
+    "title": "Project archive",
+    "homeLink": "Home",
+    "description": "Technical case studies in machine learning by Rishi Ajith, covering retrieval, sequence modeling, geometry, and computer vision."
+  },
+  "categories": {
+    "retrieval-and-sequences": "Retrieval and sequence modeling",
+    "visual-localization": "Visual localization",
+    "image-and-video": "Image and video analysis"
+  },
+  "caseStudy": {
+    "github": "View on GitHub",
+    "contents": "On this page",
+    "examples": "Project examples",
+    "context": "Context",
+    "authors": "Authors",
+    "methods": "Methods",
+    "top": "Back to top"
+  },
+  "contact": {
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Open email draft"
+  },
+  "error": {
+    "title": "Page not found",
+    "description": "That page may have moved. Try the homepage or the project archive."
+  }
+}

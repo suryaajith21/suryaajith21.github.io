@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import ProjectList from '../../components/ProjectList.astro';
 import { projectCategories, projectCategoryIds } from '../../data/project-categories';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EditContent from '../../components/EditContent.astro';
+import copy from '../../data/site-copy.json';
 import '../../styles/projects.css';
 
-const projects = (await getCollection('projects')).sort((first, second) =>
+const projects = (await getCollection('projects', ({ data }) => data.section === 'projects')).sort((first, second) =>
   (first.data.featuredOrder ?? Infinity) - (second.data.featuredOrder ?? Infinity)
   || (second.data.period?.end ?? '').localeCompare(first.data.period?.end ?? '')
   || first.data.title.localeCompare(second.data.title),
@@ -15,12 +17,12 @@ const groups = projectCategoryIds.map((id) => ({
   label: projectCategories[id],
   projects: projects.filter(({ data }) => data.category === id),
 })).filter((group) => group.projects.length);
-const description = 'Technical case studies in machine learning by Rishi Ajith, covering retrieval, sequence modeling, geometry, and computer vision.';
 ---
 
-<SiteLayout title="Project archive" description={description}>
+<SiteLayout title={copy.archive.title} description={copy.archive.description}>
   <header class="page-heading archive-heading">
-    <h1>Project archive</h1>
+    <a class="inline-arrow back-link" href="/"><span class="arrow arrow-back" aria-hidden="true"></span>{copy.archive.homeLink}</a>
+    <h1>{copy.archive.title} <EditContent source="site" entry="archive" label="archive heading and home link" /></h1>
     <nav class="archive-nav" aria-label="Project categories">
       {groups.map(({ id, label, projects }) => (
         <a href={`#${id}`}>{label} <span>({projects.length})</span></a>
@@ -29,8 +31,8 @@ const description = 'Technical case studies in machine learning by Rishi Ajith, 
   </header>
   <div class="archive">
     {groups.map(({ id, label, projects }) => (
-      <section class="section-grid archive-group" id={id} aria-labelledby={`${id}-title`}>
-        <h2 id={`${id}-title`}>{label}</h2>
+      <section class="archive-group" id={id} aria-labelledby={`${id}-title`}>
+        <h2 id={`${id}-title`}>{label} <EditContent source="site" entry={`categories.${id}`} label={label} /></h2>
         <ProjectList projects={projects} showPeriod />
       </section>
     ))}

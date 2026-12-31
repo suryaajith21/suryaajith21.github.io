@@ -12,6 +12,7 @@ const projects = defineCollection({
     summary: z.string().min(1),
     field: z.string().min(1),
     category: z.enum(projectCategoryIds),
+    section: z.enum(['projects', 'research']).default('projects'),
     period: z.object({ start: month, end: month }).refine(({ start, end }) => start <= end, {
       message: 'The end month must be on or after the start month.',
       path: ['end'],

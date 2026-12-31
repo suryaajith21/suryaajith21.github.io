@@ -1,12 +1,9 @@
 ---
+import EditContent from '../EditContent.astro';
+import copy from '../../data/showcase-copy.json';
 import examples from '../../data/rag-examples.json';
 
-const observations = [
-  'The answer drifts into image patches and learned embeddings. The reference describes sinusoidal encodings for sequence tokens in the original Transformer.',
-  'The judge assigned 1.00 faithfulness even though the answer divides by d. The reference divides by the square root of the key dimension.',
-  'The answer abstained on a question the benchmark expected the two papers to answer. This row received zero context recall.',
-  'The model gave the same abstention when the price really was outside the corpus. Here the judge gave full faithfulness and zero answer relevancy.',
-];
+const observations = copy.rag.observations;
 const neighborhoods = [
   {
     entity: 'Transformer',
@@ -46,10 +43,10 @@ const neighborhoods = [
       </div>
     </details>
   ))}
-  <p class="evidence-caption">Four rows from the saved V2 evaluation. Answers and reference text are reproduced as logged. <a href="https://github.com/suryaajith21/local-rag-mlops/blob/main/evaluation/v2/evaluation_results_v2.csv">Evaluation CSV</a></p>
+  <p class="evidence-caption">{copy.rag.caption} <a href="https://github.com/suryaajith21/local-rag-mlops/blob/main/evaluation/v2/evaluation_results_v2.csv">Evaluation CSV</a> <EditContent source="showcase" entry="rag" label="RAG example text and observations" /></p>
 </div>
 
-<h3>What the indexed graph linked</h3>
+<h3>{copy.rag.heading}</h3>
 <figure class="rag-neighborhoods">
   <div class="rag-graph">
     {neighborhoods.map(({ entity, edges }) => (
@@ -63,7 +60,7 @@ const neighborhoods = [
       </div>
     ))}
   </div>
-  <figcaption>Six relationships extracted during ingestion. The retriever matches entity names and fetches passages attached to those nodes.</figcaption>
+  <figcaption>{copy.rag.graphCaption}</figcaption>
 </figure>
 
 <style>

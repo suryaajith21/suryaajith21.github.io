@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatPeriod, projectUrl } from '../lib/projects';
+import previews from '../data/project-previews.json';
+import EditContent from './EditContent.astro';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -10,21 +12,32 @@ interface Props {
 }
 
 const { projects, showPeriod = false, heading: Heading = 'h3', featured = false } = Astro.props;
+const images: Partial<Record<string, { image: string; width: number; height: number; alt: string; caption: string; plot?: boolean }>> = previews;
 ---
 
-<ul class:list={['project-list', { 'featured-project-list': featured }]} role="list"
-  style={featured ? { '--featured-rows': Math.max(projects.length - 1, 1) } : undefined}>
-  {projects.map(({ id, data: { title, summary, field, period } }) => (
+<ul class:list={['project-list', { 'featured-project-list': featured }]} role="list">
+  {projects.map(({ id, data: { title, summary, field, period, section } }) => (
     <li class="project-row">
+      {images[id] && (
+        <figure class="project-preview">
+          <div class:list={['project-preview-media', { 'project-preview-plot': images[id].plot }]}>
+            <img src={`/figures/projects/${images[id].image}`} width={images[id].width} height={images[id].height}
+              alt={images[id].alt} loading="lazy" decoding="async" />
+          </div>
+          <figcaption>{images[id].caption}<EditContent source="preview" entry={id} label={`${title} image caption and description`} /></figcaption>
+        </figure>
+      )}
       <div class="project-copy">
-        <Heading class="project-title"><a href={projectUrl(id)}>{title}</a></Heading>
+        <div class="project-meta">
+          <span>{field}</span>
+          {period && <span class="project-date">{showPeriod ? formatPeriod(period.start, period.end) : period.end.slice(0, 4)}</span>}
+        </div>
+        <Heading class="project-title">
+          <a href={projectUrl(id, section)}>{title} <span class="arrow" aria-hidden="true"></span></a>
+        </Heading>
         <p>{summary}</p>
+        <EditContent source="project" entry={id} label={`${title} overview`} />
       </div>
-      <div class="project-meta">
-        <span>{field}</span>
-        {period && <span class="project-date">{showPeriod ? formatPeriod(period.start, period.end) : period.end.slice(0, 4)}</span>}
-      </div>
-      <span class="arrow" aria-hidden="true"></span>
     </li>
   ))}
 </ul>

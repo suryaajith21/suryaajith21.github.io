@@ -1,64 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
-import ProjectFigure from '../../components/ProjectFigure.astro';
-import { projectShowcaseTitles } from '../../data/project-showcases';
-import { projectCategories } from '../../data/project-categories';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { formatPeriod } from '../../lib/projects';
-import '../../styles/projects.css';
+import { getCollection } from 'astro:content';
+import CaseStudy from '../../components/CaseStudy.astro';
 
-export const getStaticPaths = (async () => {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
-}) satisfies GetStaticPaths;
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => data.section === 'projects');
+  return entries.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
 
 const { project } = Astro.props;
-const { title, summary, field, period, context, tools, authors, repository, category } = project.data;
-const { Content, headings } = await render(project);
-const sections = headings.filter(({ depth }) => depth === 2);
-const showcase = projectShowcaseTitles[project.id];
 ---
 
-<SiteLayout title={title} description={summary}>
-  <article class="project-page">
-    <header class="page-heading" id="project-heading">
-      <a class="inline-arrow back-link" href="/projects/"><span class="arrow arrow-back" aria-hidden="true"></span> Project archive</a>
-      <h1>{title}</h1>
-      <p class="page-lead">{summary}</p>
-      <div class="case-heading-meta">
-        <p>{field}{period && <><span aria-hidden="true"> · </span>{formatPeriod(period.start, period.end)}</>}</p>
-        {repository && <a class="inline-arrow" href={repository}>View on GitHub <span class="arrow" aria-hidden="true"></span></a>}
-        {sections.length > 1 && <a class="case-jump" href="#project-sections">On this page</a>}
-      </div>
-    </header>
-    <div class="section-grid case-layout">
-      <ProjectFigure projectId={project.id} />
-      <aside class="project-facts">
-        {(context || tools || authors) && (
-          <dl>
-            {context && <div><dt>Context</dt><dd>{context}</dd></div>}
-            {authors && <div><dt>Authors</dt><dd>{authors.join(', ')}</dd></div>}
-            {tools && <div><dt>Methods</dt><dd>{tools.join(', ')}</dd></div>}
-          </dl>
-        )}
-        {(showcase || sections.length > 1) && (
-          <nav class="case-contents" id="project-sections" aria-label="On this page">
-            <p>On this page</p>
-            <ul role="list">
-              {showcase && <li><a href="#project-showcase">Project examples</a></li>}
-              {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
-            </ul>
-          </nav>
-        )}
-      </aside>
-      <div class="prose">
-        <Content />
-        <nav class="case-return" aria-label="Continue browsing">
-          <a class="inline-arrow" href={`/projects/#${category}`}><span class="arrow arrow-back" aria-hidden="true"></span>{projectCategories[category]}</a>
-          <a href="#project-heading">Back to top</a>
-        </nav>
-      </div>
-    </div>
-  </article>
-</SiteLayout>
+<CaseStudy {project} />
